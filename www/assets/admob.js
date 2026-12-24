@@ -93,8 +93,7 @@ function isRewardedInterstitial() {
 }
 
 function isTestingMode() {
-  // iOS still uses test IDs until real iOS AdMob IDs are configured
-  return getPlatform() === "ios" ? true : Boolean(AD_CONFIG.isTesting);
+  return Boolean(AD_CONFIG.isTesting);
 }
 
 function getAdMobPlugin() {

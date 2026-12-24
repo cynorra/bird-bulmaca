@@ -10,10 +10,10 @@
   "admobInterstitialId": "ca-app-pub-4674211063760769/6547759602",
   "admobRewardedId": "ca-app-pub-4674211063760769/3304492476",
   "interstitialType": "rewarded_interstitial",
-  "iosAdmobAppId": "ca-app-pub-3940256099942544~1458002511",
-  "iosAdmobBannerId": "ca-app-pub-3940256099942544/2934735716",
-  "iosAdmobInterstitialId": "ca-app-pub-3940256099942544/4411468910",
-  "iosAdmobRewardedId": "ca-app-pub-3940256099942544/1712485313",
-  "iosInterstitialType": "interstitial",
+  "iosAdmobAppId": "ca-app-pub-4674211063760769~9525276735",
+  "iosAdmobBannerId": "ca-app-pub-4674211063760769/6899113393",
+  "iosAdmobInterstitialId": "ca-app-pub-4674211063760769/7605690400",
+  "iosAdmobRewardedId": "ca-app-pub-4674211063760769/7694008674",
+  "iosInterstitialType": "rewarded_interstitial",
   "admobTestMode": false
 }
