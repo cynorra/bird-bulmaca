@@ -84,9 +84,56 @@ if (fs.existsSync(infoPlistPath)) {
     "UISupportedInterfaceOrientations",
     `<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>`
   );
+  plist = upsertPlistEntry(
+    plist,
+    "SKAdNetworkItems",
+    `<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>4fzdc2evr5.skadnetwork</string>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>v72qych5uu.skadnetwork</string>\n\t\t</dict>\n\t</array>`
+  );
   fs.writeFileSync(infoPlistPath, plist, "utf8");
   console.log("Updated Info.plist for", appName, versionName, `(${buildNumber})`);
 }
+
+// 1b. Write Apple PrivacyInfo.xcprivacy (App Store privacy manifest)
+const privacyManifestPath = path.join(appDir, "PrivacyInfo.xcprivacy");
+const privacyManifestXml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>NSPrivacyTracking</key>
+\t<true/>
+\t<key>NSPrivacyTrackingDomains</key>
+\t<array/>
+\t<key>NSPrivacyCollectedDataTypes</key>
+\t<array>
+\t\t<dict>
+\t\t\t<key>NSPrivacyCollectedDataType</key>
+\t\t\t<string>NSPrivacyCollectedDataTypeDeviceID</string>
+\t\t\t<key>NSPrivacyCollectedDataTypeLinked</key>
+\t\t\t<false/>
+\t\t\t<key>NSPrivacyCollectedDataTypeTracking</key>
+\t\t\t<true/>
+\t\t\t<key>NSPrivacyCollectedDataTypePurposes</key>
+\t\t\t<array>
+\t\t\t\t<string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+\t\t\t</array>
+\t\t</dict>
+\t</array>
+\t<key>NSPrivacyAccessedAPITypes</key>
+\t<array>
+\t\t<dict>
+\t\t\t<key>NSPrivacyAccessedAPIType</key>
+\t\t\t<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+\t\t\t<key>NSPrivacyAccessedAPITypeReasons</key>
+\t\t\t<array>
+\t\t\t\t<string>CA92.1</string>
+\t\t\t</array>
+\t\t</dict>
+\t</array>
+</dict>
+</plist>
+`;
+fs.writeFileSync(privacyManifestPath, privacyManifestXml, "utf8");
+console.log("Wrote PrivacyInfo.xcprivacy");
 
 // 2. Update project.pbxproj bundle ID & version
 if (fs.existsSync(pbxprojPath)) {

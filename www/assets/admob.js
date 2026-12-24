@@ -220,6 +220,16 @@ export async function initAds() {
     const admob = getAdMobPlugin();
     if (!admob) return false;
     try {
+      if (getPlatform() === "ios" && typeof admob.trackingAuthorizationStatus === "function") {
+        const att = await admob.trackingAuthorizationStatus();
+        if (att?.status === "notDetermined" && typeof admob.requestTrackingAuthorization === "function") {
+          await admob.requestTrackingAuthorization();
+        }
+      }
+    } catch (err) {
+      console.warn("[AdMob] ATT check skipped:", err);
+    }
+    try {
       await admob.initialize({
         initializeForTesting: Boolean(AD_CONFIG.isTesting),
       });
