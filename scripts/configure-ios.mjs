@@ -36,9 +36,9 @@ export const AD_CONFIG = {
   iosInterstitialId: ${JSON.stringify(appMeta.iosAdmobInterstitialId || "")},
   iosRewardedId: ${JSON.stringify(appMeta.iosAdmobRewardedId || "")},
   isTesting: ${Boolean(appMeta.admobTestMode)},
-  interstitialMinLevels: 3,
+  interstitialMinLevels: 4,
   interstitialEveryLevels: 3,
-  interstitialCooldownMs: 90000,
+  interstitialCooldownMs: 120000,
   maxRevivesPerLevel: 2
 };
 `;
