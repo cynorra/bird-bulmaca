@@ -35,6 +35,7 @@ let plugin = null;
 let initialized = false;
 let initPromise = null;
 let bannerShown = false;
+let bannerLoading = false;
 let interstitialReady = false;
 let interstitialLoading = false;
 let rewardedReady = false;
@@ -43,6 +44,7 @@ let rewardAdInFlight = false;
 let interstitialInFlight = false;
 let levelsCompletedSinceAd = 0;
 let lastInterstitialAt = 0;
+let lastRewardedAt = 0;
 let listenersBound = false;
 
 function getCapacitor() {
@@ -176,9 +178,10 @@ async function prepareRewarded() {
 
 export async function showBanner() {
   const adId = getAdId("banner");
-  if (!isNative() || !initialized || bannerShown || !adId) return;
+  if (!isNative() || !initialized || bannerShown || bannerLoading || !adId) return;
   const admob = getAdMobPlugin();
   if (!admob) return;
+  bannerLoading = true;
   try {
     await admob.showBanner({
       adId,
@@ -192,6 +195,8 @@ export async function showBanner() {
     bannerShown = false;
     setBannerHeight(0);
     console.warn("[AdMob] showBanner failed:", err);
+  } finally {
+    bannerLoading = false;
   }
 }
 
@@ -288,6 +293,11 @@ export async function showRewardedAd(hooks = {}) {
   let timer = null;
   let dismissDelay = null;
 
+  const wasBannerShown = bannerShown;
+  if (wasBannerShown) {
+    await hideBanner();
+  }
+
   const cleanup = async () => {
     if (timer) clearTimeout(timer);
     if (dismissDelay) clearTimeout(dismissDelay);
@@ -295,8 +305,12 @@ export async function showRewardedAd(hooks = {}) {
     try { await dismissSub?.remove?.(); } catch {}
     try { await failSub?.remove?.(); } catch {}
     try { hooks.onResume?.(); } catch {}
+    if (rewarded) lastRewardedAt = Date.now();
     rewardedReady = false;
     rewardAdInFlight = false;
+    if (wasBannerShown) {
+      setTimeout(() => { showBanner().catch(() => {}); }, 400);
+    }
     setTimeout(() => { prepareRewarded().catch(() => {}); }, 600);
   };
 
@@ -343,12 +357,13 @@ export async function showRewardedAd(hooks = {}) {
  * Call after a level/board is completed to decide whether to show an interstitial ad.
  */
 export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
-  if (!isNative() || interstitialInFlight) return false;
+  if (!isNative() || interstitialInFlight || rewardAdInFlight) return false;
   levelsCompletedSinceAd += 1;
 
   if (totalWins < (AD_CONFIG.interstitialMinLevels ?? 3)) return false;
   if (levelsCompletedSinceAd < (AD_CONFIG.interstitialEveryLevels ?? 3)) return false;
   const now = Date.now();
+  if (now - lastRewardedAt < 45000) return false;
   if (now - lastInterstitialAt < (AD_CONFIG.interstitialCooldownMs ?? 90000)) return false;
 
   await initAds();
