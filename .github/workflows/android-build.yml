@@ -48,6 +48,14 @@ jobs:
       - name: Install npm dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Syntax-check web JS modules
+        run: |
+          for f in www/assets/*.js; do
+            cp "$f" "/tmp/$(basename "$f").mjs"
+            node --check "/tmp/$(basename "$f").mjs"
+          done
+          node --check scripts/configure-android.mjs
+
       - name: Generate Android project
         run: |
           if [ ! -d "android" ]; then

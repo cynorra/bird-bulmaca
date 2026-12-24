@@ -6328,7 +6328,7 @@ function kr(e) {
                 `bottom`,
               ));
           }
-        }));
+        });
   }
   function ve() {
     !A ||
