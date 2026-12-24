@@ -137,12 +137,35 @@ const privacyManifestXml = `<?xml version="1.0" encoding="UTF-8"?>
 fs.writeFileSync(privacyManifestPath, privacyManifestXml, "utf8");
 console.log("Wrote PrivacyInfo.xcprivacy");
 
-// 2. Update project.pbxproj bundle ID & version
+// 2. Update project.pbxproj bundle ID, version & register PrivacyInfo.xcprivacy
 if (fs.existsSync(pbxprojPath)) {
   let pbx = fs.readFileSync(pbxprojPath, "utf8");
   pbx = pbx.replace(/PRODUCT_BUNDLE_IDENTIFIER = [^;]+;/g, `PRODUCT_BUNDLE_IDENTIFIER = ${appId};`);
   pbx = pbx.replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${versionName};`);
   pbx = pbx.replace(/CURRENT_PROJECT_VERSION = [^;]+;/g, `CURRENT_PROJECT_VERSION = ${buildNumber};`);
+
+  if (!pbx.includes("PrivacyInfo.xcprivacy")) {
+    const fileRefId = "C70000000000000000000001";
+    const buildFileId = "C70000000000000000000002";
+    pbx = pbx.replace(
+      "/* Begin PBXBuildFile section */",
+      `/* Begin PBXBuildFile section */\n\t\t${buildFileId} /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ${fileRefId} /* PrivacyInfo.xcprivacy */; };`
+    );
+    pbx = pbx.replace(
+      "/* Begin PBXFileReference section */",
+      `/* Begin PBXFileReference section */\n\t\t${fileRefId} /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };`
+    );
+    pbx = pbx.replace(
+      /(\/\* App \*\/ = \{\s*isa = PBXGroup;\s*children = \()/,
+      `$1\n\t\t\t\t${fileRefId} /* PrivacyInfo.xcprivacy */,`
+    );
+    pbx = pbx.replace(
+      /(\/\* Resources \*\/ = \{\s*isa = PBXResourcesBuildPhase;[\s\S]*?files = \()/,
+      `$1\n\t\t\t\t${buildFileId} /* PrivacyInfo.xcprivacy in Resources */,`
+    );
+    console.log("Registered PrivacyInfo.xcprivacy in project.pbxproj");
+  }
+
   fs.writeFileSync(pbxprojPath, pbx, "utf8");
   console.log("Updated project.pbxproj for", appId);
 }

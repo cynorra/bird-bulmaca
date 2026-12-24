@@ -5151,7 +5151,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `1.1.1`;
+var Tn = `1.1.2`;
 function En() {
   return Tn;
 }
