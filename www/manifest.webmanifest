@@ -1,7 +1,7 @@
 {
-  "name": "Pakhi Phurr: Bird Escape Game",
-  "short_name": "Pakhi Phurr",
-  "description": "Tap the birds, clear the sky! A cosy bird puzzle with Bangladeshi birds.",
+  "name": "Bird Escape: Tap Away Puzzle",
+  "short_name": "Bird Escape",
+  "description": "Tap the birds, clear the sky! A cosy tap away bird escape puzzle game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

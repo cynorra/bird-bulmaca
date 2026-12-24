@@ -442,7 +442,7 @@ var _ = class extends o {
   v = a(`SystemBars`, { web: () => new _() }),
   y = {
     "app.tagline": `Tap the birds. Clear the sky. Phurr!`,
-    "app.descriptor": `Bird Puzzle Game`,
+    "app.descriptor": `Tap Away Bird Puzzle`,
     "common.play": `Play`,
     "common.next": `Next`,
     "common.retry": `Retry`,
@@ -4469,8 +4469,8 @@ var rn = class {
   },
   pn = sn.calls,
   Y = {
-    name: `Pakhi Phurr`,
-    storeTitle: `Pakhi Phurr: Bird Puzzle Game`,
+    name: `Bird Escape`,
+    storeTitle: `Bird Escape: Tap Away Puzzle`,
     studio: `Cynora`,
     privacyUrl: `https://cynorra.github.io/bird-bulmaca/privacy`,
     privacyUrlBn: ``,
@@ -4624,7 +4624,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.3.0`;
+var Tn = `0.3.1`;
 function En() {
   return Tn;
 }
