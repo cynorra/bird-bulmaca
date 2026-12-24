@@ -5,7 +5,10 @@ import {
   showRewardedAd as __showRewardedAd,
   recordLevelCompleteAndMaybeShowAd as __maybeShowInterstitial,
 } from "./admob.js";
-import { syncDailyNotifications as __syncNotifs } from "./notifications.js";
+import {
+  syncDailyNotifications as __syncNotifs,
+  cancelDailyNotifications as __cancelNotifs,
+} from "./notifications.js";
 import { maybeRequestReview as __maybeReview } from "./review.js";
 import {
   getLoginStreakStatus as __getLoginStatus,
@@ -818,6 +821,11 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "shop.ad_coins": `Watch ad (+20 Coins)`,
     "shop.ad_hint": `Watch ad (+1 Hint)`,
     "shop.coins_ok": `+20 coins earned!`,
+    "settings.delete_data": `Delete my data & progress`,
+    "delete.title": `Delete All Data?`,
+    "delete.body": `This game stores all data locally on your device (no account on any server). Deleting will permanently erase all levels, stars, coins, hints, streaks, and invite codes.`,
+    "delete.confirm": `Yes, Delete Everything`,
+    "delete.done": `All local data deleted.`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1184,6 +1192,11 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "shop.ad_coins": `বিজ্ঞাপন দেখুন (+২০ কয়েন)`,
     "shop.ad_hint": `বিজ্ঞাপন দেখুন (+১ হিন্ট)`,
     "shop.coins_ok": `+২০ কয়েন পেয়েছেন!`,
+    "settings.delete_data": `আমার ডেটা ও অগ্রগতি মুছুন`,
+    "delete.title": `সব ডেটা মুছবেন?`,
+    "delete.body": `এই গেমটি সমস্ত ডেটা শুধুমাত্র আপনার ডিভাইসে সংরক্ষণ করে। মুছলে আপনার সমস্ত লেভেল, তারা, কয়েন, হিন্ট, ধারা এবং আমন্ত্রণ কোড স্থায়ীভাবে মুছে যাবে।`,
+    "delete.confirm": `হ্যাঁ, সব মুছুন`,
+    "delete.done": `সমস্ত ডেটা মুছে ফেলা হয়েছে।`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1550,6 +1563,11 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "shop.ad_coins": `विज्ञापन देखें (+20 सिक्के)`,
     "shop.ad_hint": `विज्ञापन देखें (+1 हिंट)`,
     "shop.coins_ok": `+20 सिक्के मिले!`,
+    "settings.delete_data": `मेरा डेटा और प्रगति हटाएं`,
+    "delete.title": `सारा डेटा हटाएं?`,
+    "delete.body": `यह गेम सारा डेटा केवल आपके डिवाइस पर सहेजता है। हटाने से आपके सभी लेवल, सितारे, सिक्के, हिंट, स्ट्रीक और रेफरल कोड हमेशा के लिए मिट जाएंगे।`,
+    "delete.confirm": `हाँ, सब हटाएं`,
+    "delete.done": `सारा स्थानीय डेटा हटा दिया गया।`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1916,6 +1934,11 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "shop.ad_coins": `Reklam izle (+20 Altın)`,
     "shop.ad_hint": `Reklam izle (+1 İpucu)`,
     "shop.coins_ok": `+20 altın kazanıldı!`,
+    "settings.delete_data": `Verilerimi ve ilerlemeyi sil`,
+    "delete.title": `Tüm Veriler Silinsin mi?`,
+    "delete.body": `Bu oyun tüm verileri yalnızca cihazınızda saklar (sunucuda hesap tutulmaz). Silme işlemi tüm bölümleri, yıldızları, altınları, ipuçlarını, seriyi ve davet kodunu kalıcı olarak siler.`,
+    "delete.confirm": `Evet, Tüm Verileri Sil`,
+    "delete.done": `Tüm yerel veriler silindi.`,
   },
   ee = [`en`, `bn`, `hi`, `tr`],
   S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
@@ -3638,6 +3661,9 @@ var lt = `M12 20.6s-7.6-4.5-9.5-9.2C1.2 8.2 3 4.9 6.5 4.9c2.1 0 3.6 1.1 4.6 2.6.
       `<circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/>` +
         G(`M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1`, 2.1),
     ),
+    trash: W(
+      `<path d="M4.5 7h15M9.5 4h5a1 1 0 0 1 1 1v2h-7V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.8 7l.9 12a1.8 1.8 0 0 0 1.8 1.6h5a1.8 1.8 0 0 0 1.8-1.6l.9-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+    ),
     copy: W(
       `<rect x="8.5" y="8.5" width="11" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v9.6A2.2 2.2 0 0 0 6.2 18h2.3" fill="none" stroke="currentColor" stroke-width="2"/>`,
     ),
@@ -4970,7 +4996,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.6.0`;
+var Tn = `0.6.1`;
 function En() {
   return Tn;
 }
@@ -5125,6 +5151,79 @@ function Dn() {
             () => H.router.go(`about`),
             void 0,
             `setting-about`,
+          ),
+          i(
+            `trash`,
+            7,
+            E(`settings.delete_data`),
+            () => {
+              let __delBtn = U(
+                  `button`,
+                  {
+                    class: `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
+                    style: { background: `var(--16)`, color: `#fff` },
+                    attrs: { type: `button`, "data-testid": `confirm-delete-data` },
+                  },
+                  K(`trash`),
+                  E(`delete.confirm`),
+                ),
+                __cancelBtn = U(
+                  `button`,
+                  {
+                    class: `m-btn m-btn--text btn-ghost m-target m-state`,
+                    attrs: { type: `button` },
+                  },
+                  E(`common.cancel`),
+                ),
+                __dlg = mt(
+                  U(
+                    `div`,
+                    { class: `dlg-body` },
+                    U(`div`, { class: `dlg-hero` }, K(`trash`)),
+                    U(
+                      `h2`,
+                      { class: `md-typescale-headline-small-emphasized` },
+                      E(`delete.title`),
+                    ),
+                    U(
+                      `p`,
+                      { class: `md-typescale-body-medium` },
+                      E(`delete.body`),
+                    ),
+                    U(`div`, { class: `dlg-actions` }, __delBtn, __cancelBtn),
+                  ),
+                  {
+                    closeButton: !0,
+                    label: E(`delete.title`),
+                    testId: `dialog-delete-data`,
+                  },
+                );
+              __cancelBtn.addEventListener(`click`, () => __dlg.close());
+              __delBtn.addEventListener(`click`, async () => {
+                if (__dlg.closed || __delBtn.disabled) return;
+                __delBtn.disabled = !0;
+                try {
+                  localStorage.clear();
+                } catch {}
+                try {
+                  let { Preferences: __P } = await import(`./esm-ziLHEAnR.js`);
+                  await __P.clear();
+                } catch {}
+                try {
+                  await __cancelNotifs();
+                } catch {}
+                H.save = me(H.env);
+                ae(H.save.settings.lang);
+                H.applySettings();
+                H.persist();
+                _n(`wallet`);
+                __dlg.close();
+                yt(E(`delete.done`), `good`, 2600, `bottom`);
+                H.router.go(`home`, {}, { reset: !0 });
+              });
+            },
+            void 0,
+            `setting-delete-data`,
           ),
         ),
         U(
