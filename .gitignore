@@ -12,6 +12,7 @@ android/local.properties
 *.dex
 *.keystore
 *.jks
+keystore/
 
 # Original extracted/decompiled artifacts (kept locally only)
 extracted/
