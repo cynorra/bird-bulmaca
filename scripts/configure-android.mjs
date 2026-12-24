@@ -69,6 +69,8 @@ if (fs.existsSync(resSrc)) {
 // 2. Write clean values/strings.xml, values/colors.xml, values/styles.xml
 const valuesDir = path.join(resDst, "values");
 fs.mkdirSync(valuesDir, { recursive: true });
+// Remove Capacitor template's duplicate ic_launcher_background.xml
+fs.rmSync(path.join(valuesDir, "ic_launcher_background.xml"), { force: true });
 
 const stringsXml = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
