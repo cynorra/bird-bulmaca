@@ -4802,7 +4802,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.5.0`;
+var Tn = `0.5.1`;
 function En() {
   return Tn;
 }
@@ -7274,6 +7274,9 @@ function kr(e) {
 }
 function Ar() {
   let e = H.save,
+    p = !1,
+    __loginTimer = null,
+    __activeLoginDlg = null,
     t = U(`canvas`, { class: `hero-3d`, attrs: { "aria-hidden": `true` } }),
     n = U(
       `h1`,
@@ -7600,10 +7603,7 @@ function Ar() {
         U(`div`, { class: `home-actions` }, i, u, null),
       ),
     ),
-    f = null,
-    p = !1,
-    __loginTimer = null,
-    __activeLoginDlg = null;
+    f = null;
   return {
     el: d,
     mounted() {
