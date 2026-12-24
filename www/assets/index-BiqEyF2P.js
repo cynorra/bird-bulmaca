@@ -24,6 +24,11 @@ import {
   shareContent as __shareContent,
 } from "./social.js";
 import { EXTRA_LOCALES as __XL } from "./locales-extra.js";
+import {
+  getDailyQuestsStatus as __getQuestsStatus,
+  recordDailyQuestProgress as __recordQuest,
+  claimDailyQuest as __claimQuest,
+} from "./daily-quests.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -828,6 +833,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "delete.body": `This game stores all data locally on your device (no account on any server). Deleting will permanently erase all levels, stars, coins, hints, streaks, and invite codes.`,
     "delete.confirm": `Yes, Delete Everything`,
     "delete.done": `All local data deleted.`,
+    "quests.btn": `Daily quests`,
+    "quests.title": `Daily Quests`,
+    "quests.sub": `Complete daily goals to earn extra coins and hints!`,
+    "quests.q_win3": `Win 3 levels`,
+    "quests.q_perfect1": `Clear 1 level with 3 stars`,
+    "quests.q_win5": `Win 5 levels`,
+    "quests.claim": `Claim`,
+    "quests.claimed": `Claimed`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1200,6 +1213,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "delete.body": `এই গেমটি সমস্ত ডেটা শুধুমাত্র আপনার ডিভাইসে সংরক্ষণ করে। মুছলে আপনার সমস্ত লেভেল, তারা, কয়েন, হিন্ট, ধারা এবং আমন্ত্রণ কোড স্থায়ীভাবে মুছে যাবে।`,
     "delete.confirm": `হ্যাঁ, সব মুছুন`,
     "delete.done": `সমস্ত ডেটা মুছে ফেলা হয়েছে।`,
+    "quests.btn": `দৈনিক মিশন`,
+    "quests.title": `দৈনিক মিশন`,
+    "quests.sub": `অতিরিক্ত কয়েন ও হিন্ট পেতে দৈনিক লক্ষ্য পূরণ করুন!`,
+    "quests.q_win3": `৩টি লেভেল জিতুন`,
+    "quests.q_perfect1": `৩ স্টারে ১টি লেভেল শেষ করুন`,
+    "quests.q_win5": `৫টি লেভেল জিতুন`,
+    "quests.claim": `সংগ্রহ করুন`,
+    "quests.claimed": `সংগৃহীত`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1572,6 +1593,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "delete.body": `यह गेम सारा डेटा केवल आपके डिवाइस पर सहेजता है। हटाने से आपके सभी लेवल, सितारे, सिक्के, हिंट, स्ट्रीक और रेफरल कोड हमेशा के लिए मिट जाएंगे।`,
     "delete.confirm": `हाँ, सब हटाएं`,
     "delete.done": `सारा स्थानीय डेटा हटा दिया गया।`,
+    "quests.btn": `दैनिक मिशन`,
+    "quests.title": `दैनिक मिशन`,
+    "quests.sub": `अतिरिक्त सिक्के और संकेत पाने के लिए दैनिक लक्ष्य पूरे करें!`,
+    "quests.q_win3": `3 लेवल जीतें`,
+    "quests.q_perfect1": `3 स्टार के साथ 1 लेवल पूरा करें`,
+    "quests.q_win5": `5 लेवल जीतें`,
+    "quests.claim": `लें`,
+    "quests.claimed": `लिया गया`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1944,6 +1973,14 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "delete.body": `Bu oyun tüm verileri yalnızca cihazınızda saklar (sunucuda hesap tutulmaz). Silme işlemi tüm bölümleri, yıldızları, altınları, ipuçlarını, seriyi ve davet kodunu kalıcı olarak siler.`,
     "delete.confirm": `Evet, Tüm Verileri Sil`,
     "delete.done": `Tüm yerel veriler silindi.`,
+    "quests.btn": `Günlük görevler`,
+    "quests.title": `Günlük Görevler`,
+    "quests.sub": `Ekstra coin ve ipucu kazanmak için günlük hedefleri tamamla!`,
+    "quests.q_win3": `3 bölüm kazan`,
+    "quests.q_perfect1": `1 bölümü 3 yıldızla tamamla`,
+    "quests.q_win5": `5 bölüm kazan`,
+    "quests.claim": `Al`,
+    "quests.claimed": `Alındı`,
   },
   ee = [
     `en`,
@@ -2297,6 +2334,23 @@ function Ce(e, t) {
           : ``,
       totalClaims: M(A(r.loginStreak) ? r.loginStreak.totalClaims : 0, 0, 0, d),
     },
+    dailyQuests: A(r.dailyQuests)
+      ? {
+          date:
+            typeof r.dailyQuests.date == `string` && he.test(r.dailyQuests.date)
+              ? r.dailyQuests.date
+              : ``,
+          progress: A(r.dailyQuests.progress)
+            ? {
+                wins: M(r.dailyQuests.progress.wins, 0, 0, 999),
+                perfects: M(r.dailyQuests.progress.perfects, 0, 0, 999),
+              }
+            : { wins: 0, perfects: 0 },
+          claimed: Array.isArray(r.dailyQuests.claimed)
+            ? r.dailyQuests.claimed.filter((e) => typeof e == `string`).slice(0, 10)
+            : [],
+        }
+      : { date: ``, progress: { wins: 0, perfects: 0 }, claimed: [] },
     referral: {
       myCode:
         typeof (A(r.referral) ? r.referral.myCode : null) == `string` &&
@@ -5093,7 +5147,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.8.0`;
+var Tn = `0.9.0`;
 function En() {
   return Tn;
 }
@@ -5631,6 +5685,7 @@ function Zn(e, t, n) {
       ? (l = O.coinsWin + (i === 3 ? O.coinsPerfect : 0))
       : i === 3 && o < 3 && (l = O.coinsPerfect),
     Xn(e, l),
+    __recordQuest(e, H.todayISO(), { wins: 1, perfects: i === 3 ? 1 : 0 }),
     { stars: i, coins: l, firstClear: o === 0, improved: i > o, card: c }
   );
 }
@@ -5652,6 +5707,7 @@ function $n(e, t, n, r) {
           (i === 3 ? O.coinsPerfect : 0),
       );
   e.stats.wins += 1;
+  __recordQuest(e, H.todayISO(), { wins: 1, perfects: i === 3 ? 1 : 0 });
   let l = Qn(e, n);
   return (
     (a.best = Math.max(a.best, l)),
@@ -5666,6 +5722,7 @@ function er(e, t) {
   return (
     r && (e.wallet.hints = Math.min(ve, e.wallet.hints + 1)),
     (e.stats.wins += 1),
+    __recordQuest(e, H.todayISO(), { wins: 1 }),
     { cleared: n.cleared, hint: r, coins: Xn(e, O.coinsSky) }
   );
 }
@@ -7926,6 +7983,122 @@ function Ar() {
                   }, 550)),
                 __btn
               );
+            })(),
+            (() => {
+              let __qSt = __getQuestsStatus(e, a),
+                __qDot = __qSt.unclaimedCount > 0 ? U(`span`, { class: `gift-dot` }) : null,
+                __qBtn = U(
+                  `button`,
+                  {
+                    class: `m-icon-btn icon-btn m-icon-btn--touch m-icon-btn--outlined m-state gift-btn`,
+                    attrs: {
+                      type: `button`,
+                      "aria-label": E(`quests.btn`),
+                      "data-testid": `home-daily-quests`,
+                    },
+                    on: {
+                      click: () => {
+                        (z.tick(), __openQuestsDlg());
+                      },
+                    },
+                  },
+                  K(`star`),
+                  __qDot,
+                );
+              function __openQuestsDlg() {
+                let __cur = __getQuestsStatus(e, a),
+                  __rows = __cur.quests.map((q) => {
+                    let __pct = Math.round((q.progress / q.target) * 100),
+                      __rwEl = U(
+                        `span`,
+                        { class: `quest-reward md-typescale-label-medium` },
+                        q.coins > 0 ? K(`coin`, `ic-coin`) : null,
+                        q.coins > 0 ? `+${D(q.coins)}` : null,
+                        q.hints > 0 ? K(`bulb`) : null,
+                        q.hints > 0 ? `+${D(q.hints)}` : null,
+                      ),
+                      __cBtn = U(
+                        `button`,
+                        {
+                          class: q.canClaim
+                            ? `m-btn m-btn--s m-btn--filled btn-primary m-state quest-claim`
+                            : `m-btn m-btn--s m-btn--tonal btn-secondary m-state quest-claim`,
+                          attrs: {
+                            type: `button`,
+                            disabled: !q.canClaim,
+                          },
+                        },
+                        E(q.claimed ? `quests.claimed` : `quests.claim`),
+                      ),
+                      __row = U(
+                        `div`,
+                        { class: `quest-row${q.claimed ? ` done` : ``}` },
+                        U(
+                          `div`,
+                          { class: `quest-info` },
+                          U(`div`, { class: `quest-title md-typescale-body-medium` }, E(q.key)),
+                          U(
+                            `div`,
+                            { class: `quest-bar` },
+                            U(`div`, { class: `quest-bar-fill`, style: { width: `${__pct}%` } }),
+                          ),
+                          U(
+                            `div`,
+                            { class: `quest-meta` },
+                            U(`span`, null, `${D(q.progress)} / ${D(q.target)}`),
+                            __rwEl,
+                          ),
+                        ),
+                        __cBtn,
+                      );
+                    __cBtn.addEventListener(`click`, () => {
+                      if (__cBtn.disabled || !q.canClaim) return;
+                      __cBtn.disabled = !0;
+                      let __rw = __claimQuest(e, a, q.id, wn, () => H.persist(), _n);
+                      if (__rw) {
+                        __cBtn.textContent = E(`quests.claimed`);
+                        __cBtn.className = `m-btn m-btn--s m-btn--tonal btn-secondary m-state quest-claim`;
+                        __row.classList.add(`done`);
+                        if (__getQuestsStatus(e, a).unclaimedCount === 0) __qDot?.remove();
+                        z.coin();
+                        V.success();
+                        yt(
+                          __rw.coins > 0
+                            ? E(`daily_login.toast_coins`, { n: __rw.coins })
+                            : E(`daily_login.toast_hints`, { n: __rw.hints }),
+                          `good`,
+                          2400,
+                          `bottom`,
+                        );
+                      }
+                    });
+                    return __row;
+                  }),
+                  __dlg = mt(
+                    U(
+                      `div`,
+                      { class: `dlg-body` },
+                      U(`div`, { class: `dlg-hero` }, K(`star`)),
+                      U(
+                        `h2`,
+                        { class: `md-typescale-headline-small-emphasized` },
+                        E(`quests.title`),
+                      ),
+                      U(
+                        `p`,
+                        { class: `md-typescale-body-medium` },
+                        E(`quests.sub`),
+                      ),
+                      U(`div`, { class: `quest-list` }, ...__rows),
+                    ),
+                    {
+                      closeButton: !0,
+                      label: E(`quests.title`),
+                      testId: `dialog-daily-quests`,
+                    },
+                  );
+              }
+              return __qBtn;
             })(),
             U(
               `button`,

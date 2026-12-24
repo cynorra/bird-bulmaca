@@ -2855,3 +2855,59 @@ b {
 .lb-score {
   font-weight: 800;
 }
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0 6px;
+}
+.quest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--7);
+  text-align: start;
+}
+.quest-row.done {
+  background: var(--z);
+  color: var(--10);
+}
+.quest-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quest-title {
+  font-weight: 700;
+}
+.quest-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+.quest-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--1);
+  transition: width 0.25s ease;
+}
+.quest-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.quest-claim {
+  flex-shrink: 0;
+}
+

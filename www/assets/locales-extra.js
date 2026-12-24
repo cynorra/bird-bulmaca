@@ -364,7 +364,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Excluir Todos os Dados?",
     "delete.body": "Este jogo salva tudo localmente no seu aparelho (sem conta em servidor). Isso apagará permanentemente níveis, estrelas, moedas, dicas, sequências e códigos.",
     "delete.confirm": "Sim, Excluir Tudo",
-    "delete.done": "Todos os dados locais foram excluídos."
+    "delete.done": "Todos os dados locais foram excluídos.",
+    "quests.btn": "Missões diárias",
+    "quests.title": "Missões Diárias",
+    "quests.sub": "Conclua metas diárias para ganhar moedas e dicas extras!",
+    "quests.q_win3": "Vença 3 níveis",
+    "quests.q_perfect1": "Complete 1 nível com 3 estrelas",
+    "quests.q_win5": "Vença 5 níveis",
+    "quests.claim": "Resgatar",
+    "quests.claimed": "Resgatado"
   },
   "es": {
     "app.tagline": "Toca los pájaros. Despeja el cielo. ¡Phurr!",
@@ -731,7 +739,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "¿Eliminar Todos los Datos?",
     "delete.body": "Este juego guarda todo localmente en tu dispositivo (sin cuentas en servidor). Esto borrará niveles, estrellas, monedas, pistas, rachas y códigos.",
     "delete.confirm": "Sí, Eliminar Todo",
-    "delete.done": "Todos los datos locales eliminados."
+    "delete.done": "Todos los datos locales eliminados.",
+    "quests.btn": "Misiones diarias",
+    "quests.title": "Misiones Diarias",
+    "quests.sub": "¡Completa objetivos diarios para ganar monedas y pistas extra!",
+    "quests.q_win3": "Gana 3 niveles",
+    "quests.q_perfect1": "Completa 1 nivel con 3 estrellas",
+    "quests.q_win5": "Gana 5 niveles",
+    "quests.claim": "Reclamar",
+    "quests.claimed": "Reclamado"
   },
   "de": {
     "app.tagline": "Tippe die Vögel an. Mach den Himmel frei. Phurr!",
@@ -1098,7 +1114,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Alle Daten löschen?",
     "delete.body": "Alle Spieldaten werden nur lokal gespeichert (kein Server-Konto). Beim Löschen gehen Level, Sterne, Münzen, Tipps, Serien und Codes verloren.",
     "delete.confirm": "Ja, alles löschen",
-    "delete.done": "Alle lokalen Daten gelöscht."
+    "delete.done": "Alle lokalen Daten gelöscht.",
+    "quests.btn": "Tagesquests",
+    "quests.title": "Tagesquests",
+    "quests.sub": "Erfülle Tagesziele für extra Münzen und Hinweise!",
+    "quests.q_win3": "Gewinne 3 Level",
+    "quests.q_perfect1": "Schließe 1 Level mit 3 Sternen ab",
+    "quests.q_win5": "Gewinne 5 Level",
+    "quests.claim": "Abholen",
+    "quests.claimed": "Abgeholt"
   },
   "fr": {
     "app.tagline": "Touchez les oiseaux. Libérez le ciel. Phurr !",
@@ -1465,7 +1489,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Supprimer Toutes les Données ?",
     "delete.body": "Tout est stocké localement sur votre appareil (aucun compte serveur). Cette action effacera niveaux, étoiles, pièces, indices, séries et codes.",
     "delete.confirm": "Oui, Tout Supprimer",
-    "delete.done": "Toutes les données locales supprimées."
+    "delete.done": "Toutes les données locales supprimées.",
+    "quests.btn": "Quêtes du jour",
+    "quests.title": "Quêtes du Jour",
+    "quests.sub": "Accomplissez des objectifs quotidiens pour gagner des pièces et indices !",
+    "quests.q_win3": "Gagner 3 niveaux",
+    "quests.q_perfect1": "Terminer 1 niveau avec 3 étoiles",
+    "quests.q_win5": "Gagner 5 niveaux",
+    "quests.claim": "Réclamer",
+    "quests.claimed": "Réclamé"
   },
   "it": {
     "app.tagline": "Tocca gli uccelli. Libera il cielo. Phurr!",
@@ -1832,7 +1864,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Eliminare Tutti i Dati?",
     "delete.body": "Tutti i dati restano solo sul dispositivo (nessun account su server). Verranno eliminati livelli, stelle, monete, aiuti, serie e codici.",
     "delete.confirm": "Sì, Elimina Tutto",
-    "delete.done": "Tutti i dati locali eliminati."
+    "delete.done": "Tutti i dati locali eliminati.",
+    "quests.btn": "Missioni giornaliere",
+    "quests.title": "Missioni Giornaliere",
+    "quests.sub": "Completa gli obiettivi giornalieri per ottenere monete e indizi extra!",
+    "quests.q_win3": "Vinci 3 livelli",
+    "quests.q_perfect1": "Completa 1 livello con 3 stelle",
+    "quests.q_win5": "Vinci 5 livelli",
+    "quests.claim": "Riscatta",
+    "quests.claimed": "Riscattato"
   },
   "ru": {
     "app.tagline": "Нажимайте на птиц. Очистите небо. Фурр!",
@@ -2199,7 +2239,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Удалить все данные?",
     "delete.body": "Все данные хранятся только на вашем устройстве (без аккаунтов на сервере). Будут удалены уровни, звёзды, монеты, подсказки, серии и коды.",
     "delete.confirm": "Да, удалить всё",
-    "delete.done": "Все локальные данные удалены."
+    "delete.done": "Все локальные данные удалены.",
+    "quests.btn": "Ежедневные задания",
+    "quests.title": "Ежедневные задания",
+    "quests.sub": "Выполняйте цели дня и получайте дополнительные монеты и подсказки!",
+    "quests.q_win3": "Пройдите 3 уровня",
+    "quests.q_perfect1": "Пройдите 1 уровень на 3 звезды",
+    "quests.q_win5": "Пройдите 5 уровней",
+    "quests.claim": "Забрать",
+    "quests.claimed": "Получено"
   },
   "ja": {
     "app.tagline": "鳥をタップして空を晴らそう。パタッ！",
@@ -2566,7 +2614,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "すべてのデータを削除しますか？",
     "delete.body": "このゲームはすべてのデータを端末内にのみ保存します（サーバー上にアカウントはありません）。削除すると、すべてのステージ、星、コイン、ヒント、連続記録、招待コードが完全に消去されます。",
     "delete.confirm": "はい、すべて削除します",
-    "delete.done": "すべてのローカルデータを削除しました。"
+    "delete.done": "すべてのローカルデータを削除しました。",
+    "quests.btn": "デイリークエスト",
+    "quests.title": "デイリークエスト",
+    "quests.sub": "毎日の目標を達成して追加のコインやヒントをもらおう！",
+    "quests.q_win3": "3ステージクリアする",
+    "quests.q_perfect1": "星3つで1ステージクリアする",
+    "quests.q_win5": "5ステージクリアする",
+    "quests.claim": "受け取る",
+    "quests.claimed": "受取済"
   },
   "ko": {
     "app.tagline": "새를 탭해 하늘을 비워보세요. 푸드덕!",
@@ -2933,7 +2989,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "모든 데이터를 삭제할까요?",
     "delete.body": "이 게임은 모든 데이터를 기기에만 저장합니다(서버 계정이 없습니다). 삭제하면 모든 레벨, 별, 코인, 힌트, 연속 기록, 초대 코드가 영구적으로 삭제됩니다.",
     "delete.confirm": "네, 모두 삭제합니다",
-    "delete.done": "모든 로컬 데이터가 삭제되었습니다."
+    "delete.done": "모든 로컬 데이터가 삭제되었습니다.",
+    "quests.btn": "일일 퀘스트",
+    "quests.title": "일일 퀘스트",
+    "quests.sub": "매일 목표를 달성하고 추가 코인과 힌트를 받으세요!",
+    "quests.q_win3": "3개 레벨 클리어",
+    "quests.q_perfect1": "별 3개로 1개 레벨 클리어",
+    "quests.q_win5": "5개 레벨 클리어",
+    "quests.claim": "받기",
+    "quests.claimed": "완료"
   },
   "zh-CN": {
     "app.tagline": "轻点小鸟，放飞蓝天。扑棱！",
@@ -3300,7 +3364,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "删除所有数据？",
     "delete.body": "本游戏所有数据仅保存在您的设备本地（服务器上没有任何账号）。删除后将永久清除所有关卡、星级、金币、提示、连胜纪录和邀请码。",
     "delete.confirm": "是的，全部删除",
-    "delete.done": "所有本地数据已删除。"
+    "delete.done": "所有本地数据已删除。",
+    "quests.btn": "每日任务",
+    "quests.title": "每日任务",
+    "quests.sub": "完成每日目标即可赢取额外金币与提示！",
+    "quests.q_win3": "通关 3 个关卡",
+    "quests.q_perfect1": "以 3 星通关 1 个关卡",
+    "quests.q_win5": "通关 5 个关卡",
+    "quests.claim": "领取",
+    "quests.claimed": "已领取"
   },
   "zh-TW": {
     "app.tagline": "輕點小鳥，放飛藍天。撲稜！",
@@ -3667,7 +3739,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "刪除所有資料？",
     "delete.body": "本遊戲所有資料僅儲存在您的裝置本機（伺服器上沒有任何帳號）。刪除後將永久清除所有關卡、星級、金幣、提示、連勝紀錄和邀請碼。",
     "delete.confirm": "是的，全部刪除",
-    "delete.done": "所有本機資料已刪除。"
+    "delete.done": "所有本機資料已刪除。",
+    "quests.btn": "每日任務",
+    "quests.title": "每日任務",
+    "quests.sub": "完成每日目標即可贏取額外金幣與提示！",
+    "quests.q_win3": "通關 3 個關卡",
+    "quests.q_perfect1": "以 3 星通關 1 個關卡",
+    "quests.q_win5": "通關 5 個關卡",
+    "quests.claim": "領取",
+    "quests.claimed": "已領取"
   },
   "ar": {
     "app.tagline": "انقر على الطيور وافتح السماء. فررر!",
@@ -4034,7 +4114,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "حذف جميع البيانات؟",
     "delete.body": "تحفظ هذه اللعبة جميع البيانات محلياً على جهازك فقط (لا يوجد حساب على أي خادم). سيؤدي الحذف إلى مسح جميع المراحل والنجوم والعملات والتلميحات والسلاسل ورموز الدعوة نهائياً.",
     "delete.confirm": "نعم، احذف كل شيء",
-    "delete.done": "تم حذف جميع البيانات المحلية."
+    "delete.done": "تم حذف جميع البيانات المحلية.",
+    "quests.btn": "المهام اليومية",
+    "quests.title": "المهام اليومية",
+    "quests.sub": "أكمل الأهداف اليومية لكسب عملات وتلميحات إضافية!",
+    "quests.q_win3": "أنهِ 3 مراحل",
+    "quests.q_perfect1": "أنهِ مرحلة واحدة بـ 3 نجوم",
+    "quests.q_win5": "أنهِ 5 مراحل",
+    "quests.claim": "استلام",
+    "quests.claimed": "تم"
   },
   "id": {
     "app.tagline": "Ketuk burungnya. Bersihkan langit. Wusss!",
@@ -4401,7 +4489,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Hapus Semua Data?",
     "delete.body": "Game ini menyimpan semua data secara lokal di perangkatmu (tidak ada akun di server mana pun). Menghapus akan menghilangkan permanen semua level, bintang, koin, petunjuk, rekor, dan kode undangan.",
     "delete.confirm": "Ya, Hapus Semuanya",
-    "delete.done": "Semua data lokal dihapus."
+    "delete.done": "Semua data lokal dihapus.",
+    "quests.btn": "Misi harian",
+    "quests.title": "Misi Harian",
+    "quests.sub": "Selesaikan target harian untuk mendapat koin dan petunjuk ekstra!",
+    "quests.q_win3": "Menangkan 3 level",
+    "quests.q_perfect1": "Selesaikan 1 level dengan 3 bintang",
+    "quests.q_win5": "Menangkan 5 level",
+    "quests.claim": "Klaim",
+    "quests.claimed": "Diklaim"
   },
   "vi": {
     "app.tagline": "Chạm vào chim. Quét sạch bầu trời. Vù!",
@@ -4768,7 +4864,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "Xóa toàn bộ dữ liệu?",
     "delete.body": "Trò chơi lưu toàn bộ dữ liệu cục bộ trên thiết bị của bạn (không có tài khoản trên máy chủ). Xóa sẽ xóa vĩnh viễn mọi màn chơi, sao, xu, gợi ý, chuỗi ngày và mã mời.",
     "delete.confirm": "Có, xóa tất cả",
-    "delete.done": "Đã xóa toàn bộ dữ liệu cục bộ."
+    "delete.done": "Đã xóa toàn bộ dữ liệu cục bộ.",
+    "quests.btn": "Nhiệm vụ hằng ngày",
+    "quests.title": "Nhiệm vụ Hằng ngày",
+    "quests.sub": "Hoàn thành mục tiêu mỗi ngày để nhận thêm xu và gợi ý!",
+    "quests.q_win3": "Thắng 3 màn chơi",
+    "quests.q_perfect1": "Hoàn thành 1 màn đạt 3 sao",
+    "quests.q_win5": "Thắng 5 màn chơi",
+    "quests.claim": "Nhận",
+    "quests.claimed": "Đã nhận"
   },
   "th": {
     "app.tagline": "แตะนกให้บิน เปิดฟ้าให้ใส ฟึ่บ!",
@@ -5135,7 +5239,15 @@ export const EXTRA_LOCALES = {
     "delete.title": "ลบข้อมูลทั้งหมดไหม?",
     "delete.body": "เกมนี้เก็บข้อมูลทั้งหมดไว้ในเครื่องของคุณเท่านั้น (ไม่มีบัญชีบนเซิร์ฟเวอร์) การลบจะล้างด่าน ดาว เหรียญ คำใบ้ สถิติ และรหัสเชิญทั้งหมดอย่างถาวร",
     "delete.confirm": "ใช่ ลบทั้งหมด",
-    "delete.done": "ลบข้อมูลในเครื่องทั้งหมดแล้ว"
+    "delete.done": "ลบข้อมูลในเครื่องทั้งหมดแล้ว",
+    "quests.btn": "ภารกิจรายวัน",
+    "quests.title": "ภารกิจรายวัน",
+    "quests.sub": "ทำเป้าหมายรายวันให้สำเร็จเพื่อรับเหรียญและคำใบ้เพิ่ม!",
+    "quests.q_win3": "ผ่าน 3 ด่าน",
+    "quests.q_perfect1": "ผ่าน 1 ด่านด้วย 3 ดาว",
+    "quests.q_win5": "ผ่าน 5 ด่าน",
+    "quests.claim": "รับ",
+    "quests.claimed": "รับแล้ว"
   },
   "pl": {
     "app.tagline": "Dotknij ptaków. Oczyść niebo. Fruu!",
@@ -5502,6 +5614,14 @@ export const EXTRA_LOCALES = {
     "delete.title": "Usunąć wszystkie dane?",
     "delete.body": "Ta gra przechowuje wszystkie dane wyłącznie lokalnie na Twoim urządzeniu (bez konta na serwerze). Usunięcie trwale skasuje wszystkie poziomy, gwiazdki, monety, podpowiedzi, serie i kody zaproszeń.",
     "delete.confirm": "Tak, usuń wszystko",
-    "delete.done": "Wszystkie dane lokalne zostały usunięte."
+    "delete.done": "Wszystkie dane lokalne zostały usunięte.",
+    "quests.btn": "Zadania dzienne",
+    "quests.title": "Zadania Dzienne",
+    "quests.sub": "Ukończ codzienne cele, by zdobyć dodatkowe monety i podpowiedzi!",
+    "quests.q_win3": "Wygraj 3 poziomy",
+    "quests.q_perfect1": "Ukończ 1 poziom na 3 gwiazdki",
+    "quests.q_win5": "Wygraj 5 poziomów",
+    "quests.claim": "Odbierz",
+    "quests.claimed": "Odebrano"
   }
 };
