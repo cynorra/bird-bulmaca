@@ -55,6 +55,7 @@ let levelsCompletedSinceAd = 0;
 let lastInterstitialAt = 0;
 let lastRewardedAt = 0;
 let listenersBound = false;
+let privacyOptionsRequired = false;
 
 function getCapacitor() {
   return typeof globalThis !== "undefined" ? globalThis.Capacitor : null;
@@ -274,8 +275,12 @@ export async function initAds() {
     try {
       if (typeof admob.requestConsentInfo === "function") {
         const consent = await admob.requestConsentInfo();
+        privacyOptionsRequired = consent?.privacyOptionsRequirementStatus === "REQUIRED";
         if (consent?.isConsentFormAvailable && consent?.status === "REQUIRED") {
-          await admob.showConsentForm();
+          const updated = await admob.showConsentForm();
+          if (updated?.privacyOptionsRequirementStatus) {
+            privacyOptionsRequired = updated.privacyOptionsRequirementStatus === "REQUIRED";
+          }
         }
       }
     } catch (err) {
@@ -291,6 +296,29 @@ export async function initAds() {
   })();
 
   return initPromise;
+}
+
+export function isPrivacyOptionsRequired() {
+  return isNative() && privacyOptionsRequired;
+}
+
+export async function showAdPrivacyOptions() {
+  if (!isNative()) return false;
+  const admob = getAdMobPlugin();
+  if (!admob) return false;
+  try {
+    if (typeof admob.showPrivacyOptionsForm === "function") {
+      await admob.showPrivacyOptionsForm();
+      return true;
+    }
+    if (typeof admob.showConsentForm === "function") {
+      await admob.showConsentForm();
+      return true;
+    }
+  } catch (err) {
+    console.warn("[AdMob] showPrivacyOptionsForm error:", err);
+  }
+  return false;
 }
 
 export function isAdsSupported() {

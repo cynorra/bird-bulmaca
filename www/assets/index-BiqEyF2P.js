@@ -4,6 +4,8 @@ import {
   getMaxRevivesPerLevel as __getMaxRevives,
   showRewardedAd as __showRewardedAd,
   recordLevelCompleteAndMaybeShowAd as __maybeShowInterstitial,
+  isPrivacyOptionsRequired as __isPrivacyOptsReq,
+  showAdPrivacyOptions as __showAdPrivacy,
 } from "./admob.js";
 import {
   syncDailyNotifications as __syncNotifs,
@@ -842,6 +844,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.claim": `Claim`,
     "quests.claimed": `Claimed`,
     "ad.double_coins": `Watch ad (2x Coins: +{n})`,
+    "settings.ad_privacy": `Ad privacy (GDPR)`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1223,6 +1226,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.claim": `সংগ্রহ করুন`,
     "quests.claimed": `সংগৃহীত`,
     "ad.double_coins": `বিজ্ঞাপন দেখুন (২গুণ কয়েন: +{n})`,
+    "settings.ad_privacy": `বিজ্ঞাপন গোপনীয়তা (GDPR)`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1604,6 +1608,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.claim": `लें`,
     "quests.claimed": `लिया गया`,
     "ad.double_coins": `विज्ञापन देखें (2x सिक्के: +{n})`,
+    "settings.ad_privacy": `विज्ञापन गोपनीयता (GDPR)`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1985,6 +1990,7 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "quests.claim": `Al`,
     "quests.claimed": `Alındı`,
     "ad.double_coins": `Reklam izle (2x Coin: +{n})`,
+    "settings.ad_privacy": `Reklam gizliliği (GDPR)`,
   },
   ee = [
     `en`,
@@ -5151,7 +5157,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `1.1.2`;
+var Tn = `1.1.3`;
 function En() {
   return Tn;
 }
@@ -5307,6 +5313,16 @@ function Dn() {
             void 0,
             `setting-about`,
           ),
+          __isPrivacyOptsReq()
+            ? i(
+                `lock`,
+                6,
+                E(`settings.ad_privacy`),
+                () => __showAdPrivacy(),
+                void 0,
+                `setting-ad-privacy`,
+              )
+            : null,
           i(
             `trash`,
             7,

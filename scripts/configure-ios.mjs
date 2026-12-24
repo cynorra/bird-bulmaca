@@ -70,7 +70,8 @@ function upsertPlistEntry(xml, key, valueXml) {
 if (fs.existsSync(infoPlistPath)) {
   let plist = fs.readFileSync(infoPlistPath, "utf8");
   const iosAdmobAppId = appMeta.iosAdmobAppId || "ca-app-pub-3940256099942544~1458002511";
-  plist = upsertPlistEntry(plist, "CFBundleDisplayName", `<string>${escapeXml(appName)}</string>`);
+  const iosDisplayName = "Bird Escape";
+  plist = upsertPlistEntry(plist, "CFBundleDisplayName", `<string>${escapeXml(iosDisplayName)}</string>`);
   plist = upsertPlistEntry(plist, "CFBundleShortVersionString", `<string>${escapeXml(versionName)}</string>`);
   plist = upsertPlistEntry(plist, "CFBundleVersion", `<string>${escapeXml(buildNumber)}</string>`);
   plist = upsertPlistEntry(plist, "GADApplicationIdentifier", `<string>${escapeXml(iosAdmobAppId)}</string>`);

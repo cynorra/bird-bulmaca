@@ -373,7 +373,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Vença 5 níveis",
     "quests.claim": "Resgatar",
     "quests.claimed": "Resgatado",
-    "ad.double_coins": "Ver anúncio (2x Moedas: +{n})"
+    "ad.double_coins": "Ver anúncio (2x Moedas: +{n})",
+    "settings.ad_privacy": "Privacidade de anúncios (GDPR)"
   },
   "es": {
     "app.tagline": "Toca los pájaros. Despeja el cielo. ¡Phurr!",
@@ -749,7 +750,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Gana 5 niveles",
     "quests.claim": "Reclamar",
     "quests.claimed": "Reclamado",
-    "ad.double_coins": "Ver anuncio (2x Monedas: +{n})"
+    "ad.double_coins": "Ver anuncio (2x Monedas: +{n})",
+    "settings.ad_privacy": "Privacidad de anuncios (GDPR)"
   },
   "de": {
     "app.tagline": "Tippe die Vögel an. Mach den Himmel frei. Phurr!",
@@ -1125,7 +1127,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Gewinne 5 Level",
     "quests.claim": "Abholen",
     "quests.claimed": "Abgeholt",
-    "ad.double_coins": "Werbung ansehen (2x Münzen: +{n})"
+    "ad.double_coins": "Werbung ansehen (2x Münzen: +{n})",
+    "settings.ad_privacy": "Werbe-Datenschutz (DSGVO)"
   },
   "fr": {
     "app.tagline": "Touchez les oiseaux. Libérez le ciel. Phurr !",
@@ -1501,7 +1504,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Gagner 5 niveaux",
     "quests.claim": "Réclamer",
     "quests.claimed": "Réclamé",
-    "ad.double_coins": "Voir une pub (2x Pièces : +{n})"
+    "ad.double_coins": "Voir une pub (2x Pièces : +{n})",
+    "settings.ad_privacy": "Confidentialité des pubs (RGPD)"
   },
   "it": {
     "app.tagline": "Tocca gli uccelli. Libera il cielo. Phurr!",
@@ -1877,7 +1881,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Vinci 5 livelli",
     "quests.claim": "Riscatta",
     "quests.claimed": "Riscattato",
-    "ad.double_coins": "Guarda annuncio (2x Monete: +{n})"
+    "ad.double_coins": "Guarda annuncio (2x Monete: +{n})",
+    "settings.ad_privacy": "Privacy annunci (GDPR)"
   },
   "ru": {
     "app.tagline": "Нажимайте на птиц. Очистите небо. Фурр!",
@@ -2253,7 +2258,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Пройдите 5 уровней",
     "quests.claim": "Забрать",
     "quests.claimed": "Получено",
-    "ad.double_coins": "Смотреть рекламу (2x Монеты: +{n})"
+    "ad.double_coins": "Смотреть рекламу (2x Монеты: +{n})",
+    "settings.ad_privacy": "Конфиденциальность рекламы"
   },
   "ja": {
     "app.tagline": "鳥をタップして空を晴らそう。パタッ！",
@@ -2629,7 +2635,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "5ステージクリアする",
     "quests.claim": "受け取る",
     "quests.claimed": "受取済",
-    "ad.double_coins": "広告を見る (コイン2倍: +{n})"
+    "ad.double_coins": "広告を見る (コイン2倍: +{n})",
+    "settings.ad_privacy": "広告のプライバシー (GDPR)"
   },
   "ko": {
     "app.tagline": "새를 탭해 하늘을 비워보세요. 푸드덕!",
@@ -3005,7 +3012,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "5개 레벨 클리어",
     "quests.claim": "받기",
     "quests.claimed": "완료",
-    "ad.double_coins": "광고 보기 (코인 2배: +{n})"
+    "ad.double_coins": "광고 보기 (코인 2배: +{n})",
+    "settings.ad_privacy": "광고 개인정보 설정 (GDPR)"
   },
   "zh-CN": {
     "app.tagline": "轻点小鸟，放飞蓝天。扑棱！",
@@ -3381,7 +3389,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "通关 5 个关卡",
     "quests.claim": "领取",
     "quests.claimed": "已领取",
-    "ad.double_coins": "观看广告 (双倍金币: +{n})"
+    "ad.double_coins": "观看广告 (双倍金币: +{n})",
+    "settings.ad_privacy": "广告隐私设置 (GDPR)"
   },
   "zh-TW": {
     "app.tagline": "輕點小鳥，放飛藍天。撲稜！",
@@ -3757,7 +3766,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "通關 5 個關卡",
     "quests.claim": "領取",
     "quests.claimed": "已領取",
-    "ad.double_coins": "觀看廣告 (雙倍金幣: +{n})"
+    "ad.double_coins": "觀看廣告 (雙倍金幣: +{n})",
+    "settings.ad_privacy": "廣告隱私設定 (GDPR)"
   },
   "ar": {
     "app.tagline": "انقر على الطيور وافتح السماء. فررر!",
@@ -4133,7 +4143,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "أنهِ 5 مراحل",
     "quests.claim": "استلام",
     "quests.claimed": "تم",
-    "ad.double_coins": "شاهد إعلاناً (ضعف العملات: +{n})"
+    "ad.double_coins": "شاهد إعلاناً (ضعف العملات: +{n})",
+    "settings.ad_privacy": "خصوصية الإعلانات (GDPR)"
   },
   "id": {
     "app.tagline": "Ketuk burungnya. Bersihkan langit. Wusss!",
@@ -4509,7 +4520,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Menangkan 5 level",
     "quests.claim": "Klaim",
     "quests.claimed": "Diklaim",
-    "ad.double_coins": "Tonton iklan (2x Koin: +{n})"
+    "ad.double_coins": "Tonton iklan (2x Koin: +{n})",
+    "settings.ad_privacy": "Privasi iklan (GDPR)"
   },
   "vi": {
     "app.tagline": "Chạm vào chim. Quét sạch bầu trời. Vù!",
@@ -4885,7 +4897,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Thắng 5 màn chơi",
     "quests.claim": "Nhận",
     "quests.claimed": "Đã nhận",
-    "ad.double_coins": "Xem quảng cáo (2x Xu: +{n})"
+    "ad.double_coins": "Xem quảng cáo (2x Xu: +{n})",
+    "settings.ad_privacy": "Quyền riêng tư quảng cáo"
   },
   "th": {
     "app.tagline": "แตะนกให้บิน เปิดฟ้าให้ใส ฟึ่บ!",
@@ -5261,7 +5274,8 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "ผ่าน 5 ด่าน",
     "quests.claim": "รับ",
     "quests.claimed": "รับแล้ว",
-    "ad.double_coins": "ดูโฆษณา (เหรียญ 2 เท่า: +{n})"
+    "ad.double_coins": "ดูโฆษณา (เหรียญ 2 เท่า: +{n})",
+    "settings.ad_privacy": "ความเป็นส่วนตัวโฆษณา"
   },
   "pl": {
     "app.tagline": "Dotknij ptaków. Oczyść niebo. Fruu!",
@@ -5637,6 +5651,7 @@ export const EXTRA_LOCALES = {
     "quests.q_win5": "Wygraj 5 poziomów",
     "quests.claim": "Odbierz",
     "quests.claimed": "Odebrano",
-    "ad.double_coins": "Obejrzyj reklamę (2x Monety: +{n})"
+    "ad.double_coins": "Obejrzyj reklamę (2x Monety: +{n})",
+    "settings.ad_privacy": "Prywatność reklam (RODO)"
   }
 };
