@@ -1,0 +1,363 @@
+import { AD_CONFIG } from "./ad-config.js";
+
+const BannerAdSize = {
+  ADAPTIVE_BANNER: "ADAPTIVE_BANNER",
+  BANNER: "BANNER",
+};
+
+const BannerAdPosition = {
+  BOTTOM_CENTER: "BOTTOM_CENTER",
+};
+
+const BannerEvents = {
+  SizeChanged: "bannerAdSizeChanged",
+  FailedToLoad: "bannerAdFailedToLoad",
+};
+
+const InterstitialEvents = {
+  Loaded: "interstitialAdLoaded",
+  FailedToLoad: "interstitialAdFailedToLoad",
+  Showed: "interstitialAdShowed",
+  FailedToShow: "interstitialAdFailedToShow",
+  Dismissed: "interstitialAdDismissed",
+};
+
+const RewardEvents = {
+  Loaded: "onRewardedVideoAdLoaded",
+  FailedToLoad: "onRewardedVideoAdFailedToLoad",
+  Showed: "onRewardedVideoAdShowed",
+  FailedToShow: "onRewardedVideoAdFailedToShow",
+  Rewarded: "onRewardedVideoAdRewarded",
+  Dismissed: "onRewardedVideoAdDismissed",
+};
+
+let plugin = null;
+let initialized = false;
+let initPromise = null;
+let bannerShown = false;
+let interstitialReady = false;
+let interstitialLoading = false;
+let rewardedReady = false;
+let rewardedLoading = false;
+let levelsCompletedSinceAd = 0;
+let lastInterstitialAt = 0;
+let listenersBound = false;
+
+function getCapacitor() {
+  return typeof globalThis !== "undefined" ? globalThis.Capacitor : null;
+}
+
+function isNative() {
+  try {
+    const cap = getCapacitor();
+    return Boolean(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+  } catch {
+    return false;
+  }
+}
+
+function getAdMobPlugin() {
+  if (plugin) return plugin;
+  const cap = getCapacitor();
+  if (!cap || typeof cap.registerPlugin !== "function") return null;
+  try {
+    plugin = cap.registerPlugin("AdMob");
+    return plugin;
+  } catch {
+    return null;
+  }
+}
+
+function setBannerHeight(px) {
+  const safePx = Math.max(0, Math.round(Number(px) || 0));
+  document.documentElement.style.setProperty("--ad-banner-h", `${safePx}px`);
+}
+
+async function bindListeners(admob) {
+  if (listenersBound) return;
+  listenersBound = true;
+  try {
+    await admob.addListener(BannerEvents.SizeChanged, (info) => {
+      if (info && typeof info.height === "number") {
+        setBannerHeight(info.height);
+      }
+    });
+    await admob.addListener(BannerEvents.FailedToLoad, () => {
+      bannerShown = false;
+      setBannerHeight(0);
+    });
+    await admob.addListener(InterstitialEvents.Loaded, () => {
+      interstitialReady = true;
+      interstitialLoading = false;
+    });
+    await admob.addListener(InterstitialEvents.FailedToLoad, () => {
+      interstitialReady = false;
+      interstitialLoading = false;
+    });
+    await admob.addListener(RewardEvents.Loaded, () => {
+      rewardedReady = true;
+      rewardedLoading = false;
+    });
+    await admob.addListener(RewardEvents.FailedToLoad, () => {
+      rewardedReady = false;
+      rewardedLoading = false;
+    });
+  } catch (err) {
+    console.warn("[AdMob] listener setup warning:", err);
+  }
+}
+
+async function prepareInterstitial() {
+  if (!isNative() || !initialized || !AD_CONFIG.interstitialId) return false;
+  if (interstitialReady) return true;
+  if (interstitialLoading) return false;
+  const admob = getAdMobPlugin();
+  if (!admob) return false;
+  interstitialLoading = true;
+  try {
+    await admob.prepareInterstitial({
+      adId: AD_CONFIG.interstitialId,
+      isTesting: Boolean(AD_CONFIG.isTesting),
+    });
+    interstitialReady = true;
+    interstitialLoading = false;
+    return true;
+  } catch (err) {
+    interstitialReady = false;
+    interstitialLoading = false;
+    console.warn("[AdMob] prepareInterstitial failed:", err);
+    return false;
+  }
+}
+
+async function prepareRewarded() {
+  if (!isNative() || !initialized || !AD_CONFIG.rewardedId) return false;
+  if (rewardedReady) return true;
+  if (rewardedLoading) return false;
+  const admob = getAdMobPlugin();
+  if (!admob) return false;
+  rewardedLoading = true;
+  try {
+    await admob.prepareRewardVideoAd({
+      adId: AD_CONFIG.rewardedId,
+      isTesting: Boolean(AD_CONFIG.isTesting),
+    });
+    rewardedReady = true;
+    rewardedLoading = false;
+    return true;
+  } catch (err) {
+    rewardedReady = false;
+    rewardedLoading = false;
+    console.warn("[AdMob] prepareRewardVideoAd failed:", err);
+    return false;
+  }
+}
+
+export async function showBanner() {
+  if (!isNative() || !initialized || bannerShown || !AD_CONFIG.bannerId) return;
+  const admob = getAdMobPlugin();
+  if (!admob) return;
+  try {
+    await admob.showBanner({
+      adId: AD_CONFIG.bannerId,
+      adSize: BannerAdSize.ADAPTIVE_BANNER,
+      position: BannerAdPosition.BOTTOM_CENTER,
+      margin: 0,
+      isTesting: Boolean(AD_CONFIG.isTesting),
+    });
+    bannerShown = true;
+  } catch (err) {
+    bannerShown = false;
+    setBannerHeight(0);
+    console.warn("[AdMob] showBanner failed:", err);
+  }
+}
+
+export async function hideBanner() {
+  if (!isNative() || !bannerShown) return;
+  const admob = getAdMobPlugin();
+  if (!admob) return;
+  try {
+    await admob.hideBanner();
+  } catch {}
+  bannerShown = false;
+  setBannerHeight(0);
+}
+
+export async function initAds() {
+  if (!isNative()) return false;
+  if (initialized) return true;
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const admob = getAdMobPlugin();
+    if (!admob) return false;
+    try {
+      await admob.initialize({
+        initializeForTesting: Boolean(AD_CONFIG.isTesting),
+      });
+    } catch (err) {
+      console.warn("[AdMob] initialize warning:", err);
+    }
+
+    try {
+      if (typeof admob.requestConsentInfo === "function") {
+        const consent = await admob.requestConsentInfo();
+        if (consent?.isConsentFormAvailable && consent?.status === "REQUIRED") {
+          await admob.showConsentForm();
+        }
+      }
+    } catch (err) {
+      console.warn("[AdMob] consent check skipped:", err);
+    }
+
+    initialized = true;
+    await bindListeners(admob);
+    showBanner().catch(() => {});
+    prepareRewarded().catch(() => {});
+    prepareInterstitial().catch(() => {});
+    return true;
+  })();
+
+  return initPromise;
+}
+
+export function isAdsSupported() {
+  return isNative() && Boolean(AD_CONFIG.rewardedId);
+}
+
+export function isRewardedReady() {
+  return isNative() && rewardedReady;
+}
+
+export function getMaxRevivesPerLevel() {
+  return AD_CONFIG.maxRevivesPerLevel ?? 2;
+}
+
+/**
+ * Show a rewarded video ad.
+ * Resolves to { status: "rewarded" | "cancelled" | "unavailable" | "error" }.
+ */
+export async function showRewardedAd(hooks = {}) {
+  if (!isNative()) return { status: "unavailable" };
+  await initAds();
+  const admob = getAdMobPlugin();
+  if (!admob) return { status: "unavailable" };
+
+  if (!rewardedReady) {
+    const ok = await prepareRewarded();
+    if (!ok) return { status: "unavailable" };
+  }
+
+  let rewarded = false;
+  let settled = false;
+  let rewardSub = null;
+  let dismissSub = null;
+  let failSub = null;
+  let timer = null;
+
+  const cleanup = async () => {
+    if (timer) clearTimeout(timer);
+    try { await rewardSub?.remove?.(); } catch {}
+    try { await dismissSub?.remove?.(); } catch {}
+    try { await failSub?.remove?.(); } catch {}
+    try { hooks.onResume?.(); } catch {}
+    rewardedReady = false;
+    setTimeout(() => { prepareRewarded().catch(() => {}); }, 600);
+  };
+
+  return new Promise(async (resolve) => {
+    const finish = async (status) => {
+      if (settled) return;
+      settled = true;
+      await cleanup();
+      resolve({ status });
+    };
+
+    try {
+      rewardSub = await admob.addListener(RewardEvents.Rewarded, () => {
+        rewarded = true;
+      });
+      dismissSub = await admob.addListener(RewardEvents.Dismissed, () => {
+        finish(rewarded ? "rewarded" : "cancelled");
+      });
+      failSub = await admob.addListener(RewardEvents.FailedToShow, () => {
+        finish("error");
+      });
+
+      timer = setTimeout(() => finish(rewarded ? "rewarded" : "error"), 90000);
+
+      try { hooks.onPause?.(); } catch {}
+      const result = await admob.showRewardVideoAd();
+      if (result && typeof result.amount === "number" && result.amount > 0) {
+        rewarded = true;
+      }
+      // On Android some versions resolve after dismissal without guaranteeing event order
+      setTimeout(() => {
+        if (!settled) finish(rewarded ? "rewarded" : "cancelled");
+      }, 1500);
+    } catch (err) {
+      console.warn("[AdMob] showRewardVideoAd error:", err);
+      finish("error");
+    }
+  });
+}
+
+/**
+ * Call after a level/board is completed to decide whether to show an interstitial ad.
+ */
+export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
+  if (!isNative()) return false;
+  levelsCompletedSinceAd += 1;
+
+  if (totalWins < (AD_CONFIG.interstitialMinLevels ?? 3)) return false;
+  if (levelsCompletedSinceAd < (AD_CONFIG.interstitialEveryLevels ?? 3)) return false;
+  const now = Date.now();
+  if (now - lastInterstitialAt < (AD_CONFIG.interstitialCooldownMs ?? 90000)) return false;
+
+  await initAds();
+  const admob = getAdMobPlugin();
+  if (!admob) return false;
+
+  if (!interstitialReady) {
+    prepareInterstitial().catch(() => {});
+    return false;
+  }
+
+  let settled = false;
+  let dismissSub = null;
+  let failSub = null;
+  let timer = null;
+
+  const cleanup = async () => {
+    if (timer) clearTimeout(timer);
+    try { await dismissSub?.remove?.(); } catch {}
+    try { await failSub?.remove?.(); } catch {}
+    try { hooks.onResume?.(); } catch {}
+    interstitialReady = false;
+    setTimeout(() => { prepareInterstitial().catch(() => {}); }, 800);
+  };
+
+  return new Promise(async (resolve) => {
+    const finish = async (shown) => {
+      if (settled) return;
+      settled = true;
+      await cleanup();
+      resolve(shown);
+    };
+
+    try {
+      dismissSub = await admob.addListener(InterstitialEvents.Dismissed, () => finish(true));
+      failSub = await admob.addListener(InterstitialEvents.FailedToShow, () => finish(false));
+      timer = setTimeout(() => finish(false), 30000);
+
+      try { hooks.onPause?.(); } catch {}
+      await admob.showInterstitial();
+      levelsCompletedSinceAd = 0;
+      lastInterstitialAt = Date.now();
+    } catch (err) {
+      console.warn("[AdMob] showInterstitial error:", err);
+      finish(false);
+    }
+  });
+}

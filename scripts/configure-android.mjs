@@ -43,6 +43,25 @@ function copyDirRecursive(src, dst) {
   }
 }
 
+// 0. Sync AdMob config into www/assets/ad-config.js from app-meta.json
+const adConfigPath = path.join(root, "www", "assets", "ad-config.js");
+if (fs.existsSync(path.dirname(adConfigPath))) {
+  const adConfigContent = `// Auto-synced from app-meta.json by scripts/configure-android.mjs
+export const AD_CONFIG = {
+  appId: ${JSON.stringify(appMeta.admobAppId || "")},
+  bannerId: ${JSON.stringify(appMeta.admobBannerId || "")},
+  interstitialId: ${JSON.stringify(appMeta.admobInterstitialId || "")},
+  rewardedId: ${JSON.stringify(appMeta.admobRewardedId || "")},
+  isTesting: ${Boolean(appMeta.admobTestMode)},
+  interstitialMinLevels: 3,
+  interstitialEveryLevels: 3,
+  interstitialCooldownMs: 90000,
+  maxRevivesPerLevel: 2
+};
+`;
+  fs.writeFileSync(adConfigPath, adConfigContent, "utf8");
+}
+
 // 1. Copy mipmap-* icons and drawable* splash screens & xml configs
 if (fs.existsSync(resSrc)) {
   for (const entry of fs.readdirSync(resSrc, { withFileTypes: true })) {
@@ -168,12 +187,18 @@ const manifestPath = path.join(appDir, "src", "main", "AndroidManifest.xml");
 if (fs.existsSync(manifestPath)) {
   let manifest = fs.readFileSync(manifestPath, "utf8");
 
-  // Ensure VIBRATE permission
-  if (!manifest.includes("android.permission.VIBRATE")) {
-    manifest = manifest.replace(
-      "</manifest>",
-      `    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>`,
-    );
+  // Ensure required permissions (VIBRATE, ACCESS_NETWORK_STATE, AD_ID)
+  for (const perm of [
+    "android.permission.VIBRATE",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "com.google.android.gms.permission.AD_ID",
+  ]) {
+    if (!manifest.includes(perm)) {
+      manifest = manifest.replace(
+        "</manifest>",
+        `    <uses-permission android:name="${perm}" />\n</manifest>`,
+      );
+    }
   }
 
   // Ensure <application> attributes

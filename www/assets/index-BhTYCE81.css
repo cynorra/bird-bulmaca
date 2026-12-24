@@ -10,6 +10,7 @@
   --v: cubic-bezier(0.225, 0.1, 0.225, 1.025);
   --q: var(--v);
   --phurr-map-row: 88px;
+  --ad-banner-h: 0px;
 }
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
@@ -538,7 +539,8 @@ b {
   max-width: 480px;
   height: 100%;
   padding: var(--sa-top) calc(var(--sa-right) + var(--d))
-    calc(var(--sa-bottom) + 16px) calc(var(--sa-left) + var(--d));
+    calc(var(--sa-bottom) + 16px + var(--ad-banner-h, 0px))
+    calc(var(--sa-left) + var(--d));
   flex-direction: column;
   gap: 12px;
   display: flex;
@@ -1417,7 +1419,8 @@ b {
   transform: translate(-50%);
 }
 .hud-dock {
-  padding: 0 calc(var(--sa-right) + var(--d)) calc(var(--sa-bottom) + 16px)
+  padding: 0 calc(var(--sa-right) + var(--d))
+    calc(var(--sa-bottom) + 16px + var(--ad-banner-h, 0px))
     calc(var(--sa-left) + var(--d));
   pointer-events: none;
   justify-content: center;
@@ -2673,4 +2676,19 @@ b {
   width: 100%;
   margin-top: 8px;
   display: grid;
+}
+.row-wrap .m-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin-left: 0;
+  margin-top: 8px;
+}
+.row-wrap .m-seg-btn {
+  margin-left: 0;
+  border-radius: 10px !important;
+}
+.btn-ad {
+  gap: 8px;
 }

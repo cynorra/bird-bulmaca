@@ -1,3 +1,10 @@
+import {
+  initAds as __initAds,
+  isAdsSupported as __isAdsSupported,
+  getMaxRevivesPerLevel as __getMaxRevives,
+  showRewardedAd as __showRewardedAd,
+  recordLevelCompleteAndMaybeShowAd as __maybeShowInterstitial,
+} from "./admob.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -527,7 +534,7 @@ var _ = class extends o {
     "settings.about": `About and licenses`,
     "settings.version": `Version {v}`,
     "about.title": `About`,
-    "about.body": `An original puzzle game by PicoDevs. The birds, scenes and animations are made in code; the bird calls are real recordings.`,
+    "about.body": `An original puzzle game by Cynora. The birds, scenes and animations are made in code; the bird calls are real recordings.`,
     "about.fonts": `Fonts`,
     "about.libraries": `Open-source libraries`,
     "about.view_license": `View license`,
@@ -745,6 +752,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "gate.title": `Ask a grown-up`,
     "gate.body": `This part is for grown-ups. What is {a} × {b}?`,
     "gate.wrong": `Not quite. Ask a grown-up to help.`,
+    "lose.watch_ad": `Watch ad (+1 Heart)`,
+    "lose.revives_left": `{n} revives left this level`,
+    "hint.watch_ad": `Watch ad (+1 Hint)`,
+    "ad.loading": `Loading ad…`,
+    "ad.not_ready": `Ad not ready right now. Try again in a moment.`,
+    "ad.reward_cancelled": `Watch the full ad to earn the reward.`,
+    "ad.reward_heart_ok": `+1 heart! Keep flying!`,
+    "ad.reward_hint_ok": `+1 hint earned!`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -842,7 +857,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "settings.about": `অ্যাপ পরিচিতি ও লাইসেন্স`,
     "settings.version": `সংস্করণ {v}`,
     "about.title": `অ্যাপ পরিচিতি`,
-    "about.body": `PicoDevs-এর বানানো একটা মৌলিক ধাঁধার খেলা। পাখি, দৃশ্য আর অ্যানিমেশন কোড দিয়ে তৈরি; পাখির ডাকগুলো আসল রেকর্ডিং।`,
+    "about.body": `Cynora-এর বানানো একটা মৌলিক ধাঁধার খেলা। পাখি, দৃশ্য আর অ্যানিমেশন কোড দিয়ে তৈরি; পাখির ডাকগুলো আসল রেকর্ডিং।`,
     "about.fonts": `ফন্ট`,
     "about.libraries": `ওপেন-সোর্স লাইব্রেরি`,
     "about.view_license": `লাইসেন্স দেখো`,
@@ -1060,6 +1075,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "gate.title": `বড় কাউকে ডাকো`,
     "gate.body": `এই অংশটা বড়দের জন্য। {a} × {b} কত?`,
     "gate.wrong": `হলো না। বড় কারও সাহায্য নাও।`,
+    "lose.watch_ad": `বিজ্ঞাপন দেখুন (+১ প্রাণ)`,
+    "lose.revives_left": `এই লেভেলে {n}টি সুযোগ বাকি`,
+    "hint.watch_ad": `বিজ্ঞাপন দেখুন (+১ হিন্ট)`,
+    "ad.loading": `বিজ্ঞাপন লোড হচ্ছে…`,
+    "ad.not_ready": `বিজ্ঞাপন এখন তৈরি নয়। একটু পরে চেষ্টা করুন।`,
+    "ad.reward_cancelled": `পুরস্কার পেতে পুরো বিজ্ঞাপন দেখুন।`,
+    "ad.reward_heart_ok": `+১ প্রাণ! খেলা চালিয়ে যান!`,
+    "ad.reward_hint_ok": `+১ হিন্ট পেয়েছেন!`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1157,7 +1180,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "settings.about": `ऐप की जानकारी और लाइसेंस`,
     "settings.version": `वर्ज़न {v}`,
     "about.title": `ऐप की जानकारी`,
-    "about.body": `PicoDevs का एक मौलिक पहेली खेल। चिड़ियाँ, दृश्य और एनिमेशन कोड से बने हैं; चिड़ियों की आवाज़ें असली रिकॉर्डिंग हैं।`,
+    "about.body": `Cynora का एक मौलिक पहेली खेल। चिड़ियाँ, दृश्य और एनिमेशन कोड से बने हैं; चिड़ियों की आवाज़ें असली रिकॉर्डिंग हैं।`,
     "about.fonts": `फ़ॉन्ट`,
     "about.libraries": `ओपन-सोर्स लाइब्रेरी`,
     "about.view_license": `लाइसेंस देखो`,
@@ -1375,17 +1398,349 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "gate.title": `किसी बड़े को बुलाओ`,
     "gate.body": `यह हिस्सा बड़ों के लिए है। {a} × {b} कितना है?`,
     "gate.wrong": `सही नहीं। किसी बड़े की मदद लो।`,
+    "lose.watch_ad": `विज्ञापन देखें (+1 दिल)`,
+    "lose.revives_left": `इस लेवल में {n} मौके बाकी`,
+    "hint.watch_ad": `विज्ञापन देखें (+1 हिंट)`,
+    "ad.loading": `विज्ञापन लोड हो रहा है…`,
+    "ad.not_ready": `विज्ञापन अभी तैयार नहीं है। थोड़ी देर बाद कोशिश करें।`,
+    "ad.reward_cancelled": `इनाम पाने के लिए पूरा विज्ञापन देखें।`,
+    "ad.reward_heart_ok": `+1 दिल! खेल जारी रखें!`,
+    "ad.reward_hint_ok": `+1 हिंट मिला!`,
   },
-  ee = [`en`, `bn`, `hi`],
-  S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी` },
-  C = { en: y, bn: b, hi: x },
-  te = { en: `en`, bn: `bn-BD`, hi: `hi-IN` },
+  __tr = {
+    "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
+    "app.descriptor": `Kuş Bulmaca Oyunu`,
+    "common.play": `Oyna`,
+    "common.next": `İleri`,
+    "common.retry": `Tekrar dene`,
+    "common.home": `Ana sayfa`,
+    "common.back": `Geri`,
+    "common.close": `Kapat`,
+    "common.ok": `Tamam`,
+    "common.cancel": `İptal`,
+    "common.resume": `Devam et`,
+    "common.restart": `Yeniden başlat`,
+    "common.levels": `Bölümler`,
+    "common.settings": `Ayarlar`,
+    "common.loading": `Yükleniyor…`,
+    "common.level": `Bölüm {n}`,
+    "common.on": `Açık`,
+    "common.off": `Kapalı`,
+    "home.daily": `Günlük`,
+    "home.zen": `Zen`,
+    "home.levels": `Bölümler`,
+    "home.daily_new": `Yeni bulmaca`,
+    "home.daily_done": `Bugün çözüldü`,
+    "home.zen_sub": `Can yok`,
+    "home.all_done": `Hepsi tamam!`,
+    "streak.days_one": `{n} gün`,
+    "streak.days_other": `{n} gün`,
+    "game.hint": `İpucu`,
+    "game.restart": `Yeniden başlat`,
+    "game.pause": `Duraklat`,
+    "game.paused": `Duraklatıldı`,
+    "game.hard": `Zor`,
+    "game.zen_board": `Tahta {n}`,
+    "game.daily_label": `Günlük bulmaca`,
+    "game.fit": `Tüm tahta`,
+    "game.free": `Serbest`,
+    "cheer.combo": `Fırr!`,
+    "win.title": `Bölüm geçildi!`,
+    "win.perfect": `Mükemmel!`,
+    "win.no_mistakes": `Hiç can kaybetmedin.`,
+    "win.daily_title": `Günlük çözüldü!`,
+    "win.zen_title": `Tahta temizlendi!`,
+    "win.next": `Sonraki bölüm`,
+    "win.replay": `Tekrar oyna`,
+    "win.finished_all": `Tüm bölümleri geçtin! Yenileri yolda.`,
+    "lose.title": `Canın bitti`,
+    "lose.retry": `Tekrar dene`,
+    "lose.watch_ad": `Reklam izle (+1 Can)`,
+    "lose.revives_left": `Bu bölümde {n} hak kaldı`,
+    "hint.title": `İpucu ister misin?`,
+    "hint.body": `İpucu, şu an uçabilecek bir kuşu işaretler.`,
+    "hint.toast": `Bu kuş uçabilir. Fırr!`,
+    "hint.use_coins": `{n} altın kullan`,
+    "hint.watch_ad": `Reklam izle (+1 İpucu)`,
+    "hint.not_enough": `Yeterli altın yok`,
+    "hint.balance": `{n} altının var`,
+    "ad.loading": `Reklam yükleniyor…`,
+    "ad.not_ready": `Reklam şu an hazır değil. Biraz sonra tekrar dene.`,
+    "ad.reward_cancelled": `Ödülü almak için reklamı sonuna kadar izle.`,
+    "ad.reward_heart_ok": `+1 can! Devam et!`,
+    "ad.reward_hint_ok": `+1 ipucu kazandın!`,
+    "levels.title": `Bölümler`,
+    "levels.chapter": `Kısım {n}`,
+    "levels.range": `Bölümler {a}–{b}`,
+    "levels.locked": `Kilitli`,
+    "levels.prev": `Önceki kısım`,
+    "levels.next": `Sonraki kısım`,
+    "daily.title": `Günlük bulmaca`,
+    "daily.streak": `Güncel seri`,
+    "daily.best": `En iyi: {s}`,
+    "daily.streak_msg": `{n} günlük seri. Uçmaya devam!`,
+    "daily.play_today": `Bugünün bulmacasını oyna`,
+    "daily.done_today": `Bugünün bulmacası: çözüldü!`,
+    "daily.next_in": `Sonraki bulmaca: {time}`,
+    "daily.play_day": `{date} oyna`,
+    "daily.calendar": `Son 30 gün`,
+    "daily.legend_done": `Çözüldü`,
+    "daily.legend_late": `Sonradan çözüldü`,
+    "daily.legend_missed": `Kaçırıldı`,
+    "daily.today": `Bugün`,
+    "zen.title": `Zen`,
+    "zen.subtitle": `Sonsuz tahtalar. Can yok. Sadece rahatla.`,
+    "zen.cleared": `Temizlenen tahta: {n}`,
+    "settings.title": `Ayarlar`,
+    "settings.section_audio": `Ses ve titreşim`,
+    "settings.sound": `Ses efektleri`,
+    "settings.calls": `Kuş sesleri`,
+    "settings.music": `Müzik`,
+    "settings.haptics": `Titreşim`,
+    "settings.section_display": `Görünüm`,
+    "settings.theme": `Tema`,
+    "settings.theme_night": `Gece`,
+    "settings.theme_paper": `Kâğıt`,
+    "settings.high_contrast": `Yüksek kontrast`,
+    "settings.thick_lines": `Kalın çizgiler`,
+    "settings.reduce_motion": `Hareketi azalt`,
+    "settings.larger_tap": `Geniş dokunma alanı`,
+    "settings.text_size": `Yazı boyutu`,
+    "settings.language": `Dil`,
+    "settings.section_more": `Diğer`,
+    "settings.about": `Hakkında ve lisanslar`,
+    "settings.version": `Sürüm {v}`,
+    "about.title": `Hakkında`,
+    "about.body": `Cynora tarafından geliştirilen özgün bir bulmaca oyunu. Kuşlar, sahneler ve animasyonlar kodla üretilmiştir; kuş sesleri gerçek kayıtlardır.`,
+    "about.fonts": `Yazı tipleri`,
+    "about.libraries": `Açık kaynak kütüphaneler`,
+    "about.view_license": `Lisansı görüntüle`,
+    "about.license_title": `Lisans`,
+    "about.calls": `Kuş sesleri`,
+    "about.calls_note": `xeno-canto.org üzerinde paylaşılan gerçek kayıtlar. Her ses orijinal kaydın kısa bir kesitidir ve kendi lisansını korur.`,
+    "about.call_license_text": `{license}
+{licenseUrl}
+
+Kayıt: {recordist}, {url}
+
+Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer seslerle aynı seviyeye getirildi. Kesit aynı lisansla paylaşılır.`,
+    "about.doyel_synth": `Kodla üretilen ötüş: kuş kafes ticareti için yakalandığından kayıtları koruma altındadır.`,
+    "about.privacy_policy": `Gizlilik politikası`,
+    "time.hm": `{h} sa {m} dk`,
+    "time.m": `{m} dk`,
+    "tip.tap": `Önü açık bir oka dokun.`,
+    "tip.blocked": `Önü kapalı oklar geri döner ve 1 can götürür.`,
+    "tip.chain": `Bir oku göndererek diğerinin yolunu aç.`,
+    "tip.hearts": `3 canın var. Dokunmadan önce iyi bak!`,
+    "tip.hint": `Takıldın mı? Uçabilen bir kuşu görmek için ampule dokun.`,
+    "toast.hint_added": `+1 ipucu`,
+    "a11y.board": `Bulmaca tahtası`,
+    "a11y.hearts": `{n} can kaldı`,
+    "a11y.coins": `{n} altın`,
+    "a11y.hints": `{n} ipucu`,
+    "a11y.stars": `3 üzerinden {n} yıldız`,
+    "a11y.close": `Kapat`,
+    "a11y.pause": `Duraklat`,
+    "a11y.settings": `Ayarlar`,
+    "settings.show_timer": `Sayacı göster`,
+    "a11y.time": `Süre: {t}`,
+    "a11y.time_spoken": `{m} dk {s} sn`,
+    "win.time": `Süre`,
+    "win.par": `Hedef`,
+    "win.score": `Puan`,
+    "win.base": `Temel`,
+    "win.speed": `Hız`,
+    "win.clean": `Hatasız`,
+    "win.new_best": `Yeni rekor!`,
+    "win.hint_halved": `İpucu kullanıldı: hız bonusu yarıya indi`,
+    "records.title": `Rekorlar`,
+    "records.total": `Toplam puan`,
+    "records.fastest": `En hızlı bölümler`,
+    "records.top_scores": `En yüksek puanlar`,
+    "records.daily": `Günlük bulmacalar`,
+    "records.empty": `İlk rekorunu kırmak için bir bölüm bitir.`,
+    "records.local_note": `Rekorlar bu cihazda saklanır.`,
+    "levels.score": `Puan {n}`,
+    "a11y.best_time": `En iyi süre {t}`,
+    "a11y.points": `{n} puan`,
+    "settings.timer_beeps": `Süre sesleri`,
+    "flight.title": `Doyel`,
+    "flight.level_name": `İlk uçuş`,
+    "flight.tip": `Önü açık bir kuşa dokun. Fırr!`,
+    "flight.bump_free": `Hop, o yol kapalı! Başka bir kuş dene.`,
+    "flight.tip_hearts": `Artık her çarpma 1 can götürür. 3 canın var!`,
+    "flight.tip_blocked": `Çarptı! Önce önündeki kuşu uçur.`,
+    "flight.left": `{n} kaldı`,
+    "flight.win_title": `Gökyüzü açıldı!`,
+    "flight.win_body": `Bütün kuşlar uçtu. Fırr!`,
+    "flight.lose_body": `Kuşlar birbirinin yoluna çıktı. Tekrar deneyelim mi?`,
+    "flight.loading": `Kuşlar uyandırılıyor…`,
+    "flight.no3d": `Bu cihaz 3D görünümü başlatamadı.`,
+    "flight.a11y_board": `Kütüklerin üzerinde kuşlar olan bir bahçe adası`,
+    "flight.a11y_bird": `Kuş`,
+    "lab.title": `Kuş laboratuvarı`,
+    "lab.sub": `Her kuşu dene`,
+    "lab.title_n": `Lab {n}/{total}`,
+    "lab.prev": `Önceki tahta`,
+    "lab.next": `Sonraki tahta`,
+    "lab.win_body": `Tüm kuşlar uçtu. Sıradakine hazır mısın?`,
+    "lab.name.bok": `Uzun bacak`,
+    "lab.name.flock": `Sığırcık sürüsü`,
+    "lab.name.crow": `İnatçı karga`,
+    "lab.name.owl": `Uykulu baykuş`,
+    "lab.name.dive": `Dalış!`,
+    "lab.name.pair": `Papağan çifti`,
+    "lab.name.hidden": `Saklambaç`,
+    "lab.name.wind": `Rüzgârlı gün`,
+    "lab.name.finale": `Herkes!`,
+    "lab.tip.bok": `Balıkçıl uzundur: tüm gövdesi yolu kapatır ama uçmak için sadece başının önü açık olmalıdır.`,
+    "lab.tip.flock": `Sığırcıklar sürüyle uçar: birine dokununca hepsinin önü açık olmalıdır.`,
+    "lab.tip.crow": `Kargalar dokununca kıpırdamaz. Uçan her kuş geri sayımı düşürür.`,
+    "lab.tip.owl": `Baykuşlar uykuda. Uyandırmak için bir kez, uçurmak için tekrar dokun.`,
+    "lab.tip.dive": `Yalıçapkınları su üzerinde küçük okun gösterdiği yöne döner.`,
+    "lab.tip.pair": `Papağan çiftleri birlikte uçar, bu yüzden ikisinin de yolu açık olmalıdır.`,
+    "lab.tip.hidden": `Kukular yuvalarda saklanır. Yolunu görmek için yanındaki bir kuşu uçur.`,
+    "lab.tip.wind": `Rüzgâr esintisi içine giren her kuşun yönünü değiştirir.`,
+    "lab.tip.finale": `Bütün kuşlar bir arada. Yolunu iyi planla!`,
+    "lab.say.woke": `Uyandı! Uçurmak için tekrar dokun.`,
+    "lab.say.crow_one": `Bu karga {n} kuş daha bekliyor.`,
+    "lab.say.crow_other": `Bu karga {n} kuş daha bekliyor.`,
+    "lab.say.hidden": `Saklı! Önce yanındaki bir kuşu uçur.`,
+    "chapter.bird.1": `Doyel`,
+    "chapter.bird.2": `Balıkçıl`,
+    "chapter.bird.3": `Sığırcık`,
+    "chapter.bird.4": `Karga`,
+    "chapter.bird.5": `Baykuş`,
+    "chapter.bird.6": `Yalıçapkını`,
+    "chapter.bird.7": `Papağan`,
+    "chapter.bird.8": `Kuku`,
+    "chapter.bird.9": `Bülbül`,
+    "chapter.bird.10": `Herkes`,
+    "level.next": `Sonraki bölüm`,
+    "level.boss": `Boss`,
+    "level.all_done": `120 bölümün tamamını geçtin. Fırr!`,
+    "flight.undo": `Son hamleyi geri al`,
+    "flight.hint_body": `İpucu, şu an uçabilecek bir kuşu gösterir.`,
+    "flight.hint_toast": `Bu kuş uçabilir. Fırr!`,
+    "home.map": `Nehir haritası`,
+    "home.album": `Kuş albümü`,
+    "home.sky": `Gökyüzü`,
+    "home.sky_sub": `Sonsuz tahtalar`,
+    "home.after_level": `{n}. bölümden sonra`,
+    "home.cards": `{n}/{total} kart`,
+    "home.new": `Yeni!`,
+    "home.locked_toast": `Bunu açmak için {n}. bölümü geç.`,
+    "map.title": `Nehir rotası`,
+    "map.you": `Buradasın`,
+    "map.sea": `Bengal Körfezi`,
+    "map.card_won": `Albüm kartı kazanıldı`,
+    "map.card_boss": `{bird} kartını kazanmak için boss'u yen`,
+    "map.stars": `{max} yıldızdan {n}`,
+    "map.stop": `{river}, {place}`,
+    "route.river.1": `Teesta`,
+    "route.place.1": `Rangpur`,
+    "route.river.2": `Karatoya`,
+    "route.place.2": `Bogura`,
+    "route.river.3": `Jamuna`,
+    "route.place.3": `Sirajganj`,
+    "route.river.4": `Padma`,
+    "route.place.4": `Goalundo`,
+    "route.river.5": `Padma`,
+    "route.place.5": `Mawa`,
+    "route.river.6": `Buriganga`,
+    "route.place.6": `Dakka`,
+    "route.river.7": `Meghna`,
+    "route.place.7": `Chandpur`,
+    "route.river.8": `Kirtankhola`,
+    "route.place.8": `Barishal`,
+    "route.river.9": `Rupsha`,
+    "route.place.9": `Khulna`,
+    "route.river.10": `Pashur`,
+    "route.place.10": `Sundarbans`,
+    "album.title": `Kuş albümü`,
+    "album.progress": `{total} karttan {n}`,
+    "album.locked": `Bu kartı kazanmak için {n}. bölümü geç`,
+    "album.new": `Yeni`,
+    "album.listen": `Sesini dinle`,
+    "album.facts": `Biliyor muydun?`,
+    "album.from": `{place} yakınlarında, {river} üzerinde kazanıldı`,
+    "album.won_title": `Yeni albüm kartı!`,
+    "album.open": `Kartı gör`,
+    "album.mystery": `Gizemli bir kuş`,
+    "album.species.1": `Doğu Saksağan-Kızılgerdanı`,
+    "album.species.2": `Küçük Ak Balıkçıl`,
+    "album.species.3": `Çoban Sığırcığı`,
+    "album.species.4": `Ev Kargası`,
+    "album.species.5": `Benekli Küçük Baykuş`,
+    "album.species.6": `İzmir Yalıçapkını`,
+    "album.species.7": `Yeşil Papağan`,
+    "album.species.8": `Asya Kukusu`,
+    "album.species.9": `Kızıl Kuyruklu Bülbül`,
+    "album.species.10": `Bangladeş Kuşları`,
+    "album.fact.1.1": `Bangladeş'in ulusal kuşu. Dakka'da bir Doyel Meydanı bile var.`,
+    "album.fact.1.2": `Erkeği parlak siyah-beyaz, dişisi gri-beyazdır.`,
+    "album.fact.1.3": `Şafak vakti tatlı şarkılar söyler ve kuyruğunu yukarı diker.`,
+    "album.fact.2.1": `Sığ suda kıpırdamadan bekler, sonra keskin gagasıyla balığı yakalar.`,
+    "album.fact.2.2": `Bacakları siyah ama ayakları küçük terlikler gibi parlak sarıdır.`,
+    "album.fact.2.3": `Balıkçıllar yüksek ağaçlarda kalabalık ve gürültülü gruplar hâlinde yuva yapar.`,
+    "album.fact.3.1": `Gözünün çevresindeki sarı deri lekesine dikkat et.`,
+    "album.fact.3.2": `Zıplamak yerine uzun adımlarla yürür.`,
+    "album.fact.3.3": `Sığırcıklar çok zeki taklitçilerdir: pek çok sesi taklit edebilirler.`,
+    "album.fact.4.1": `En zeki kuşlardan biri: kargalar yiyecek için bulmaca bile çözer.`,
+    "album.fact.4.2": `Gri boynu onu tamamen siyah orman kargasından ayırır.`,
+    "album.fact.4.3": `Alacakaranlıkta yüzlerce karga birlikte uyumak için ağaçlarda toplanır.`,
+    "album.fact.5.1": `Yaklaşık bir kalem boyunda, beyaz benekli küçük bir baykuş.`,
+    "album.fact.5.2": `Gece böcek ve fare avlar, gündüz ağaç kovuklarında dinlenir.`,
+    "album.fact.5.3": `Bir baykuş arkasına bakmak için başını neredeyse tamamen çevirebilir.`,
+    "album.fact.6.1": `Uçarken sırtı parlak mavi renkte parlar.`,
+    "album.fact.6.2": `Balığın yanı sıra kurbağa, kertenkele ve büyük böcek de yer; sudan uzakta da yaşar.`,
+    "album.fact.6.3": `Ötüşü kahkaha atar gibi güçlü bir çığlık şeklindedir.`,
+    "album.fact.7.1": `Yetişkin erkeklerin boynunda siyah ve pembe bir halka bulunur.`,
+    "album.fact.7.2": `Güçlü kanca gagası tohumları ve kuruyemişleri kırar.`,
+    "album.fact.7.3": `Papağanlar gürültülü sürüler hâlinde hızlı uçar.`,
+    "album.fact.8.1": `'Ku-uu, ku-uu' ötüşü baharın geldiğini herkese müjdeler.`,
+    "album.fact.8.2": `Erkeği parlak siyah ve kırmızı gözlüdür; dişisi kahverengi ve beyaz beneklidir.`,
+    "album.fact.8.3": `Kuku yumurtalarını karga yuvasına bırakır, yavruları kargalar büyütür!`,
+    "album.fact.9.1": `Kuyruğunun altındaki parlak kırmızı lekeye bak.`,
+    "album.fact.9.2": `Başında küçük siyah bir ibik vardır.`,
+    "album.fact.9.3": `Meyve, çiçek nektarı ve böcekleri sever; bahçeleri her gün ziyaret eder.`,
+    "album.fact.10.1": `Bangladeş yaklaşık 700 kuş türüne ev sahipliği yapar.`,
+    "album.fact.10.2": `Her kış uzak kuzeyden ördekler ve su kuşları nehirlerine göç eder.`,
+    "album.fact.10.3": `Dünyanın en büyük mangrov ormanı Sundarbans pek çoğunun evidir.`,
+    "daily.expert": `Uzman Cuma`,
+    "daily.expert_body": `Cumaları daha zor bir tahta gelir. Acele etme!`,
+    "daily.making": `Bulmaca hazırlanıyor…`,
+    "daily.win_body": `Yarın yeni bir bulmaca gelecek.`,
+    "daily.reward": `Bugünün bulmacasını çöz ve +1 ipucu kazan.`,
+    "daily.replay": `Tekrar oyna`,
+    "sky.title": `Gökyüzü`,
+    "sky.board": `Gökyüzü {n}`,
+    "sky.sub": `Tanıdığın tüm kuşlarla sonsuz tahtalar. Çarpmalar can götürmez.`,
+    "sky.tip": `Burada çarpmak can götürmez. Rahatça oyna!`,
+    "sky.bump": `Çarptı! Burada can gitmez.`,
+    "sky.next": `Sonraki tahta`,
+    "sky.cleared_one": `{n} tahta temizlendi`,
+    "sky.cleared_other": `{n} tahta temizlendi`,
+    "sky.reward": `Her 5 tahtada 1 ipucu kazanırsın.`,
+    "sky.making": `Yeni bir gökyüzü çiziliyor…`,
+    "win.stars_new": `Yeni rekor!`,
+    "a11y.map_level": `Bölüm {n}`,
+    "daily.expert_short": `Uzman`,
+    "gate.title": `Bir büyüğüne sor`,
+    "gate.body": `Bu bölüm büyükler içindir. {a} × {b} kaç eder?`,
+    "gate.wrong": `Olmadı. Bir büyüğünden yardım iste.`,
+  },
+  ee = [`en`, `bn`, `hi`, `tr`],
+  S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
+  C = { en: y, bn: b, hi: x, tr: __tr },
+  te = { en: `en`, bn: `bn-BD`, hi: `hi-IN`, tr: `tr-TR` },
   w = `en`,
   T = null,
   ne = null;
 function re(e) {
   for (let t of e ?? []) {
     let e = t.toLowerCase().split(/[-_]/)[0];
+    if (e === `tr`) return `tr`;
     if (e === `bn`) return `bn`;
     if (e === `hi`) return `hi`;
     if (e === `en`) return `en`;
@@ -1393,7 +1748,7 @@ function re(e) {
   return `en`;
 }
 function ie(e) {
-  return e === `en` || e === `bn` || e === `hi`;
+  return e === `en` || e === `bn` || e === `hi` || e === `tr`;
 }
 function ae(e) {
   ((w = e), (T = null), (ne = null));
@@ -3086,6 +3441,9 @@ var lt = `M12 20.6s-7.6-4.5-9.5-9.2C1.2 8.2 3 4.9 6.5 4.9c2.1 0 3.6 1.1 4.6 2.6.
     play: W(
       `<path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.8 1l10-6.4a1.2 1.2 0 0 0 0-2L9.8 4.6A1.2 1.2 0 0 0 8 5.6z" fill="currentColor"/>`,
     ),
+    video: W(
+      `<rect x="2.5" y="5" width="14" height="14" rx="2.8" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M16.5 9.8l5-3v10.4l-5-3z" fill="currentColor"/><path d="M8 9.2v5.6l4.4-2.8z" fill="currentColor"/>`,
+    ),
     calendar: W(
       `<rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/>` +
         G(`M3.8 10h16.4M8 3v4M16 3v4`, 2.2) +
@@ -4090,8 +4448,8 @@ var rn = class {
   Y = {
     name: `Pakhi Phurr`,
     storeTitle: `Pakhi Phurr: Bird Puzzle Game`,
-    studio: `PicoDevs`,
-    privacyUrl: `https://picodevs.com/pakhi-phurr/privacy`,
+    studio: `Cynora`,
+    privacyUrl: `https://cynorra.github.io/bird-bulmaca/privacy`,
     privacyUrlBn: ``,
     privacyUrlHi: ``,
   };
@@ -4243,7 +4601,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.1.0`;
+var Tn = `0.2.0`;
 function En() {
   return Tn;
 }
@@ -5848,7 +6206,8 @@ function kr(e) {
     me = 0,
     k = null,
     A = null,
-    j = !1;
+    j = !1,
+    __revives = 0;
   function M() {
     oe.textContent = D(H.save.wallet.hints);
   }
@@ -5899,6 +6258,17 @@ function kr(e) {
           ? E(`hint.balance`, { n: H.save.wallet.coins })
           : `${E(`hint.not_enough`)} · ${E(`hint.balance`, { n: H.save.wallet.coins })}`,
       ),
+      __hintAdBtn = __isAdsSupported()
+        ? U(
+            `button`,
+            {
+              class: `m-btn m-btn--m m-btn--tonal btn-secondary btn-ad m-btn--wide m-state`,
+              attrs: { type: `button`, "data-testid": `flight-hint-ad` },
+            },
+            K(`video`),
+            E(`hint.watch_ad`),
+          )
+        : null,
       i = mt(
         U(
           `div`,
@@ -5910,7 +6280,7 @@ function kr(e) {
             E(`hint.title`),
           ),
           U(`p`, { class: `md-typescale-body-medium` }, E(`flight.hint_body`)),
-          U(`div`, { class: `dlg-actions` }, n),
+          U(`div`, { class: `dlg-actions` }, n, __hintAdBtn),
           r,
         ),
         {
@@ -5925,7 +6295,40 @@ function kr(e) {
         i.closed ||
           H.save.wallet.coins < e ||
           (wn(-e), (H.save.stats.hintsUsed += 1), z.coin(), i.close(), ge());
-      }));
+      })),
+      __hintAdBtn &&
+        __hintAdBtn.addEventListener(`click`, async () => {
+          if (i.closed || __hintAdBtn.disabled) return;
+          __hintAdBtn.disabled = !0;
+          let __origText = __hintAdBtn.textContent;
+          __hintAdBtn.textContent = E(`ad.loading`);
+          let __res = await __showRewardedAd({
+            onPause: () => z.suspend(),
+            onResume: () => z.resume(),
+          });
+          if (i.closed || _) return;
+          if (__res.status === `rewarded`) {
+            (z.coin(),
+              V.success(),
+              yt(E(`ad.reward_hint_ok`), `good`, 2200, `bottom`),
+              i.close(),
+              ge());
+          } else {
+            (__hintAdBtn.disabled = !1,
+              (__hintAdBtn.textContent = ``),
+              __hintAdBtn.append(K(`video`), E(`hint.watch_ad`)),
+              yt(
+                E(
+                  __res.status === `cancelled`
+                    ? `ad.reward_cancelled`
+                    : `ad.not_ready`,
+                ),
+                `info`,
+                2200,
+                `bottom`,
+              ));
+          }
+        }));
   }
   function ve() {
     !A ||
@@ -6085,6 +6488,7 @@ function kr(e) {
       (A = null),
       (j = !1),
       (k = null),
+      (__revives = 0),
       be(),
       P(),
       he(),
@@ -6151,7 +6555,17 @@ function kr(e) {
             {
               class: `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
               attrs: { type: `button`, "data-testid": `flight-win-next` },
-              on: { click: () => d(h) },
+              on: {
+              click: () =>
+                d(() => {
+                  __maybeShowInterstitial(H.save.stats.wins, {
+                    onPause: () => z.suspend(),
+                    onResume: () => z.resume(),
+                  }).finally(() => {
+                    _ || h();
+                  });
+                }),
+            },
             },
             K(`play`),
             E(n === null ? (o ? `sky.next` : `level.next`) : `lab.next`),
@@ -6177,7 +6591,17 @@ function kr(e) {
             ? `m-btn m-btn--text btn-ghost m-target m-state`
             : `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
           attrs: { type: `button`, "data-testid": `flight-win-replay` },
-          on: { click: () => d(Ee) },
+          on: {
+            click: () =>
+              d(() => {
+                __maybeShowInterstitial(H.save.stats.wins, {
+                  onPause: () => z.suspend(),
+                  onResume: () => z.resume(),
+                }).finally(() => {
+                  _ || Ee();
+                });
+              }),
+          },
         },
         K(`restart`),
         E(`win.replay`),
@@ -6284,10 +6708,35 @@ function kr(e) {
   }
   function Ae() {
     Jt.track(`level_fail`, { level: u.id });
-    let e = U(
+    let __left = Math.max(0, __getMaxRevives() - __revives),
+      __canRevive = __isAdsSupported() && __left > 0,
+      __adBtn = __canRevive
+        ? U(
+            `button`,
+            {
+              class: `m-btn m-btn--m m-btn--filled btn-primary btn-ad m-btn--wide m-state`,
+              attrs: { type: `button`, "data-testid": `flight-lose-ad` },
+            },
+            K(`video`),
+            E(`lose.watch_ad`),
+          )
+        : null,
+      __reviveNote = __canRevive
+        ? U(
+            `p`,
+            {
+              class: `balance md-typescale-body-small`,
+              attrs: { "data-testid": `flight-lose-revives` },
+            },
+            E(`lose.revives_left`, { n: __left }),
+          )
+        : null,
+      e = U(
         `button`,
         {
-          class: `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
+          class: __canRevive
+            ? `m-btn m-btn--m m-btn--tonal btn-secondary m-btn--wide m-state`
+            : `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
           attrs: { type: `button`, "data-testid": `flight-lose-retry` },
           on: { click: Ee },
         },
@@ -6304,7 +6753,7 @@ function kr(e) {
         K(`home`),
         E(`common.home`),
       );
-    g = mt(
+    let __dlg = mt(
       U(
         `div`,
         { class: `dlg-body lose` },
@@ -6315,10 +6764,47 @@ function kr(e) {
           E(`lose.title`),
         ),
         U(`p`, { class: `md-typescale-body-medium` }, E(`flight.lose_body`)),
-        U(`div`, { class: `dlg-actions` }, e, t),
+        U(`div`, { class: `dlg-actions` }, __adBtn, e, t),
+        __reviveNote,
       ),
       { dismissible: !1, label: E(`lose.title`), testId: `flight-lose` },
     );
+    ((g = __dlg),
+      __adBtn &&
+        __adBtn.addEventListener(`click`, async () => {
+          if (__dlg.closed || __adBtn.disabled) return;
+          __adBtn.disabled = !0;
+          __adBtn.textContent = E(`ad.loading`);
+          let __res = await __showRewardedAd({
+            onPause: () => z.suspend(),
+            onResume: () => z.resume(),
+          });
+          if (__dlg.closed || _) return;
+          if (__res.status === `rewarded`) {
+            ((__revives += 1),
+              Wt(m, 1),
+              be(),
+              __dlg.close(),
+              (g = null),
+              z.coin(),
+              V.success(),
+              yt(E(`ad.reward_heart_ok`), `good`, 2400, `bottom`));
+          } else {
+            ((__adBtn.disabled = !1),
+              (__adBtn.textContent = ``),
+              __adBtn.append(K(`video`), E(`lose.watch_ad`)),
+              yt(
+                E(
+                  __res.status === `cancelled`
+                    ? `ad.reward_cancelled`
+                    : `ad.not_ready`,
+                ),
+                `info`,
+                2200,
+                `bottom`,
+              ));
+          }
+        }));
   }
   let I = new Map(),
     L = null,
@@ -6980,6 +7466,9 @@ async function Rr() {
         import.meta.url,
       );
       await e.hide({ fadeOutDuration: 250 });
+    } catch {}
+    try {
+      __initAds().catch(() => {});
     } catch {}
   }
 }
