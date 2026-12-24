@@ -23,6 +23,7 @@ import {
   copyText as __copyText,
   shareContent as __shareContent,
 } from "./social.js";
+import { EXTRA_LOCALES as __XL } from "./locales-extra.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -1944,25 +1945,55 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "delete.confirm": `Evet, Tüm Verileri Sil`,
     "delete.done": `Tüm yerel veriler silindi.`,
   },
-  ee = [`en`, `bn`, `hi`, `tr`],
-  S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
-  C = { en: y, bn: b, hi: x, tr: __tr },
-  te = { en: `en`, bn: `bn-BD`, hi: `hi-IN`, tr: `tr-TR` },
+  ee = [`en`, `tr`, `es`, `pt`, `de`, `fr`, `it`, `ru`, `hi`, `bn`],
+  S = {
+    en: `English`,
+    tr: `Türkçe`,
+    es: `Español`,
+    pt: `Português`,
+    de: `Deutsch`,
+    fr: `Français`,
+    it: `Italiano`,
+    ru: `Русский`,
+    hi: `हिन्दी`,
+    bn: `বাংলা`,
+  },
+  C = {
+    en: y,
+    tr: __tr,
+    es: __XL.es,
+    pt: __XL.pt,
+    de: __XL.de,
+    fr: __XL.fr,
+    it: __XL.it,
+    ru: __XL.ru,
+    hi: x,
+    bn: b,
+  },
+  te = {
+    en: `en`,
+    tr: `tr-TR`,
+    es: `es-ES`,
+    pt: `pt-BR`,
+    de: `de-DE`,
+    fr: `fr-FR`,
+    it: `it-IT`,
+    ru: `ru-RU`,
+    hi: `hi-IN`,
+    bn: `bn-BD`,
+  },
   w = `en`,
   T = null,
   ne = null;
 function re(e) {
   for (let t of e ?? []) {
     let e = t.toLowerCase().split(/[-_]/)[0];
-    if (e === `tr`) return `tr`;
-    if (e === `bn`) return `bn`;
-    if (e === `hi`) return `hi`;
-    if (e === `en`) return `en`;
+    if (ie(e)) return e;
   }
   return `en`;
 }
 function ie(e) {
-  return e === `en` || e === `bn` || e === `hi` || e === `tr`;
+  return ee.includes(e);
 }
 function ae(e) {
   ((w = e), (T = null), (ne = null));
@@ -5006,7 +5037,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.6.2`;
+var Tn = `0.7.0`;
 function En() {
   return Tn;
 }
