@@ -7,6 +7,10 @@ import {
 } from "./admob.js";
 import { syncDailyNotifications as __syncNotifs } from "./notifications.js";
 import { maybeRequestReview as __maybeReview } from "./review.js";
+import {
+  getLoginStreakStatus as __getLoginStatus,
+  claimDailyLoginReward as __claimLoginReward,
+} from "./daily-login.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -765,6 +769,15 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "settings.notifications": `Daily reminders`,
     "settings.rate": `Rate this game`,
     "error.load": `Something went wrong while loading.`,
+    "daily_login.title": `Daily Rewards`,
+    "daily_login.sub": `Log in every day to grow your streak and earn free rewards!`,
+    "daily_login.day": `Day {n}`,
+    "daily_login.claim": `Claim Reward`,
+    "daily_login.claimed": `Claimed today`,
+    "daily_login.btn": `Daily rewards`,
+    "daily_login.toast_coins": `+{n} coins!`,
+    "daily_login.toast_hints": `+{n} hints!`,
+    "daily_login.toast_both": `+{c} coins & +{h} hints!`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1091,6 +1104,15 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "settings.notifications": `দৈনিক রিমাইন্ডার`,
     "settings.rate": `গেমটি রেট করুন`,
     "error.load": `লোড করার সময় কিছু ভুল হয়েছে।`,
+    "daily_login.title": `দৈনিক পুরস্কার`,
+    "daily_login.sub": `প্রতিদিন লগ ইন করে বিনামূল্যে পুরস্কার জিতুন!`,
+    "daily_login.day": `দিন {n}`,
+    "daily_login.claim": `পুরস্কার নিন`,
+    "daily_login.claimed": `আজ নেওয়া হয়েছে`,
+    "daily_login.btn": `দৈনিক পুরস্কার`,
+    "daily_login.toast_coins": `+{n} কয়েন!`,
+    "daily_login.toast_hints": `+{n} হিন্ট!`,
+    "daily_login.toast_both": `+{c} কয়েন ও +{h} হিন্ট!`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1417,6 +1439,15 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "settings.notifications": `दैनिक रिमाइंडर`,
     "settings.rate": `गेम को रेट करें`,
     "error.load": `लोड करते समय कुछ गड़बड़ हो गई।`,
+    "daily_login.title": `दैनिक इनाम`,
+    "daily_login.sub": `रोज़ाना लॉग इन करें और मुफ़्त इनाम जीतें!`,
+    "daily_login.day": `दिन {n}`,
+    "daily_login.claim": `इनाम लें`,
+    "daily_login.claimed": `आज ले लिया गया`,
+    "daily_login.btn": `दैनिक इनाम`,
+    "daily_login.toast_coins": `+{n} सिक्के!`,
+    "daily_login.toast_hints": `+{n} हिंट!`,
+    "daily_login.toast_both": `+{c} सिक्के और +{h} हिंट!`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1743,6 +1774,15 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "settings.notifications": `Günlük bildirimler`,
     "settings.rate": `Uygulamayı değerlendir`,
     "error.load": `Yüklenirken bir hata oluştu.`,
+    "daily_login.title": `Günlük Giriş Ödülü`,
+    "daily_login.sub": `Her gün giriş yap, serini büyüt ve ücretsiz ödüller kazan!`,
+    "daily_login.day": `{n}. Gün`,
+    "daily_login.claim": `Ödülü Al`,
+    "daily_login.claimed": `Bugün alındı`,
+    "daily_login.btn": `Günlük ödüller`,
+    "daily_login.toast_coins": `+{n} altın!`,
+    "daily_login.toast_hints": `+{n} ipucu!`,
+    "daily_login.toast_both": `+{c} altın ve +{h} ipucu!`,
   },
   ee = [`en`, `bn`, `hi`, `tr`],
   S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
@@ -2000,6 +2040,15 @@ function Ce(e, t) {
     review: {
       count: M(A(r.review) ? r.review.count : 0, 0, 0, 100),
       lastAt: M(A(r.review) ? r.review.lastAt : 0, 0, 0, d),
+    },
+    loginStreak: {
+      streak: M(A(r.loginStreak) ? r.loginStreak.streak : 0, 0, 0, 7),
+      lastClaimDate:
+        typeof (A(r.loginStreak) ? r.loginStreak.lastClaimDate : null) ==
+          `string` && he.test(r.loginStreak.lastClaimDate)
+          ? r.loginStreak.lastClaimDate
+          : ``,
+      totalClaims: M(A(r.loginStreak) ? r.loginStreak.totalClaims : 0, 0, 0, d),
     },
     birds: we(r.birds),
   };
@@ -3434,6 +3483,9 @@ var lt = `M12 20.6s-7.6-4.5-9.5-9.2C1.2 8.2 3 4.9 6.5 4.9c2.1 0 3.6 1.1 4.6 2.6.
     chevronRight: W(G(`M9.5 5.5L16 12l-6.5 6.5`, 2.8)),
     chevronLeft: W(G(`M14.5 5.5L8 12l6.5 6.5`, 2.8)),
     gear: W(ct()),
+    gift: W(
+      `<rect x="3.5" y="8" width="17" height="4" rx="1.4" fill="currentColor"/><path d="M5 12h14v7.2a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 19.2V12z" fill="currentColor" opacity=".88"/><path d="M12 8v13" stroke="var(--7,#fff)" stroke-width="2"/><path d="M12 8c-1.8-3.4-5.2-3.4-5.2-1.2C6.8 8 9.2 8 12 8zm0 0c1.8-3.4 5.2-3.4 5.2-1.2C17.2 8 14.8 8 12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+    ),
     bell: W(
       `<path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v3.3l-1.5 2.4c-.3.5 0 1.2.6 1.2h12.8c.6 0 .9-.7.6-1.2L17.5 11.8V8.5A5.5 5.5 0 0 0 12 3z" fill="currentColor"/><path d="M9.8 17.6a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
     ),
@@ -4624,7 +4676,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.3.1`;
+var Tn = `0.4.0`;
 function En() {
   return Tn;
 }
@@ -7188,6 +7240,137 @@ function Ar() {
           U(
             `div`,
             { class: `home-top-actions` },
+            (() => {
+              let __st = __getLoginStatus(e, a),
+                __dot = __st.canClaim ? U(`span`, { class: `gift-dot` }) : null,
+                __btn = U(
+                  `button`,
+                  {
+                    class: `m-icon-btn icon-btn m-icon-btn--touch m-icon-btn--outlined m-state gift-btn`,
+                    attrs: {
+                      type: `button`,
+                      "aria-label": E(`daily_login.btn`),
+                      "data-testid": `home-daily-login`,
+                    },
+                    on: {
+                      click: () => {
+                        (z.tick(), __openLoginDlg());
+                      },
+                    },
+                  },
+                  K(`gift`),
+                  __dot,
+                );
+              function __openLoginDlg() {
+                let __cur = __getLoginStatus(e, a),
+                  __cards = __cur.rewards.map((r) => {
+                    let __isDone = __cur.claimedToday
+                        ? r.day <= __cur.currentDay
+                        : r.day < __cur.currentDay,
+                      __isToday = __cur.canClaim && r.day === __cur.currentDay,
+                      __cls = [
+                        `login-day`,
+                        r.day === 7 ? `big` : ``,
+                        __isDone ? `done` : ``,
+                        __isToday ? `today` : ``,
+                      ]
+                        .filter(Boolean)
+                        .join(` `),
+                      __val = U(
+                        `div`,
+                        { class: `login-day-val md-typescale-label-large` },
+                        r.coins > 0 ? K(`coin`, `ic-coin`) : null,
+                        r.coins > 0 ? `+${D(r.coins)}` : null,
+                        r.hints > 0 ? K(`bulb`) : null,
+                        r.hints > 0 ? `+${D(r.hints)}` : null,
+                      );
+                    return U(
+                      `div`,
+                      { class: __cls },
+                      U(
+                        `small`,
+                        { class: `md-typescale-label-small` },
+                        E(`daily_login.day`, { n: r.day }),
+                      ),
+                      __isDone ? K(`check`) : __val,
+                    );
+                  }),
+                  __claimBtn = U(
+                    `button`,
+                    {
+                      class: __cur.canClaim
+                        ? `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`
+                        : `m-btn m-btn--m m-btn--tonal btn-secondary m-btn--wide m-state`,
+                      attrs: {
+                        type: `button`,
+                        "data-testid": `daily-login-claim`,
+                        disabled: !__cur.canClaim,
+                      },
+                    },
+                    E(__cur.canClaim ? `daily_login.claim` : `daily_login.claimed`),
+                  ),
+                  __dlg = mt(
+                    U(
+                      `div`,
+                      { class: `dlg-body daily-login` },
+                      U(`div`, { class: `dlg-hero` }, K(`gift`)),
+                      U(
+                        `h2`,
+                        { class: `md-typescale-headline-small-emphasized` },
+                        E(`daily_login.title`),
+                      ),
+                      U(
+                        `p`,
+                        { class: `md-typescale-body-medium` },
+                        E(`daily_login.sub`),
+                      ),
+                      U(`div`, { class: `login-grid` }, ...__cards),
+                      U(`div`, { class: `dlg-actions` }, __claimBtn),
+                    ),
+                    {
+                      closeButton: !0,
+                      label: E(`daily_login.title`),
+                      testId: `dialog-daily-login`,
+                    },
+                  );
+                __claimBtn.addEventListener(`click`, () => {
+                  if (__dlg.closed || !__cur.canClaim) return;
+                  let __rw = __claimLoginReward(
+                    e,
+                    a,
+                    wn,
+                    () => H.persist(),
+                    _n,
+                  );
+                  if (__rw) {
+                    (__dot?.remove(),
+                      z.coin(),
+                      V.success(),
+                      __dlg.close(),
+                      yt(
+                        __rw.coins > 0 && __rw.hints > 0
+                          ? E(`daily_login.toast_both`, {
+                              c: __rw.coins,
+                              h: __rw.hints,
+                            })
+                          : __rw.coins > 0
+                            ? E(`daily_login.toast_coins`, { n: __rw.coins })
+                            : E(`daily_login.toast_hints`, { n: __rw.hints }),
+                        `good`,
+                        2600,
+                        `bottom`,
+                      ));
+                  }
+                });
+              }
+              return (
+                __st.canClaim &&
+                  setTimeout(() => {
+                    p || ht() || __openLoginDlg();
+                  }, 550),
+                __btn
+              );
+            })(),
             U(
               `button`,
               {
