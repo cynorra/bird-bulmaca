@@ -5,6 +5,8 @@ import {
   showRewardedAd as __showRewardedAd,
   recordLevelCompleteAndMaybeShowAd as __maybeShowInterstitial,
 } from "./admob.js";
+import { syncDailyNotifications as __syncNotifs } from "./notifications.js";
+import { maybeRequestReview as __maybeReview } from "./review.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -760,6 +762,9 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "ad.reward_cancelled": `Watch the full ad to earn the reward.`,
     "ad.reward_heart_ok": `+1 heart! Keep flying!`,
     "ad.reward_hint_ok": `+1 hint earned!`,
+    "settings.notifications": `Daily reminders`,
+    "settings.rate": `Rate this game`,
+    "error.load": `Something went wrong while loading.`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1083,6 +1088,9 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "ad.reward_cancelled": `পুরস্কার পেতে পুরো বিজ্ঞাপন দেখুন।`,
     "ad.reward_heart_ok": `+১ প্রাণ! খেলা চালিয়ে যান!`,
     "ad.reward_hint_ok": `+১ হিন্ট পেয়েছেন!`,
+    "settings.notifications": `দৈনিক রিমাইন্ডার`,
+    "settings.rate": `গেমটি রেট করুন`,
+    "error.load": `লোড করার সময় কিছু ভুল হয়েছে।`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1406,6 +1414,9 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "ad.reward_cancelled": `इनाम पाने के लिए पूरा विज्ञापन देखें।`,
     "ad.reward_heart_ok": `+1 दिल! खेल जारी रखें!`,
     "ad.reward_hint_ok": `+1 हिंट मिला!`,
+    "settings.notifications": `दैनिक रिमाइंडर`,
+    "settings.rate": `गेम को रेट करें`,
+    "error.load": `लोड करते समय कुछ गड़बड़ हो गई।`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1729,6 +1740,9 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "gate.title": `Bir büyüğüne sor`,
     "gate.body": `Bu bölüm büyükler içindir. {a} × {b} kaç eder?`,
     "gate.wrong": `Olmadı. Bir büyüğünden yardım iste.`,
+    "settings.notifications": `Günlük bildirimler`,
+    "settings.rate": `Uygulamayı değerlendir`,
+    "error.load": `Yüklenirken bir hata oluştu.`,
   },
   ee = [`en`, `bn`, `hi`, `tr`],
   S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
@@ -1828,6 +1842,7 @@ function pe(e) {
     textScale: 1,
     showTimer: !0,
     timerBeeps: !1,
+    notifications: !0,
   };
 }
 function me(e) {
@@ -1897,6 +1912,7 @@ function be(e, t) {
     textScale: i,
     showTimer: j(n.showTimer, t.showTimer),
     timerBeeps: j(n.timerBeeps, t.timerBeeps),
+    notifications: j(n.notifications, t.notifications),
   };
 }
 function P(e) {
@@ -1980,6 +1996,10 @@ function Ce(e, t) {
         /^[1-9]\d{0,5}$/.test(e),
       ),
       daily: F(A(r.records) ? r.records.daily : null, (e) => he.test(e)),
+    },
+    review: {
+      count: M(A(r.review) ? r.review.count : 0, 0, 0, 100),
+      lastAt: M(A(r.review) ? r.review.lastAt : 0, 0, 0, d),
     },
     birds: we(r.birds),
   };
@@ -3414,6 +3434,9 @@ var lt = `M12 20.6s-7.6-4.5-9.5-9.2C1.2 8.2 3 4.9 6.5 4.9c2.1 0 3.6 1.1 4.6 2.6.
     chevronRight: W(G(`M9.5 5.5L16 12l-6.5 6.5`, 2.8)),
     chevronLeft: W(G(`M14.5 5.5L8 12l6.5 6.5`, 2.8)),
     gear: W(ct()),
+    bell: W(
+      `<path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v3.3l-1.5 2.4c-.3.5 0 1.2.6 1.2h12.8c.6 0 .9-.7.6-1.2L17.5 11.8V8.5A5.5 5.5 0 0 0 12 3z" fill="currentColor"/><path d="M9.8 17.6a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    ),
     heart: W(
       `<path d="${lt}" fill="currentColor"/><path class="ic-shade-fill ic-depth" d="M20.5 9.6c.1 1 0 1.9-.4 2.9-1.9 4.7-8.1 8.1-8.1 8.1s3.6-3.3 5.9-6.6c1.2-1.7 2.1-3.1 2.6-4.4z"/><path class="ic-hi-fill" d="M5.2 8.9c-.3-1.5.8-2.6 2-2.5.8 0 1.2.6.8 1.1-.7.7-1.4 1.3-1.7 2.1-.3.6-.9.3-1.1-.7z"/>`,
     ),
@@ -4601,7 +4624,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.2.1`;
+var Tn = `0.3.0`;
 function En() {
   return Tn;
 }
@@ -4677,7 +4700,9 @@ function Dn() {
       ee.map((e) => ({ value: e, label: S[e] })),
       e.lang,
       (n) => {
-        ((e.langPicked = !0), t(`lang`, n, !0));
+        ((e.langPicked = !0),
+          t(`lang`, n, !0),
+          __syncNotifs(!!e.notifications, n, !1).catch(() => {}));
       },
       E(`settings.language`),
     );
@@ -4696,6 +4721,16 @@ function Dn() {
           r(`clock`, 2, E(`settings.timer_beeps`), `timerBeeps`),
           r(`music`, 4, E(`settings.music`), `music`),
           r(`vibrate`, 5, E(`settings.haptics`), `haptics`),
+          U(
+            `label`,
+            { class: `row`, attrs: { "data-testid": `setting-notifications` } },
+            Cn(`bell`, 6),
+            n(E(`settings.notifications`)),
+            xn(!!e.notifications, E(`settings.notifications`), (val) => {
+              (t(`notifications`, val),
+                __syncNotifs(val, e.lang, val).catch(() => {}));
+            }),
+          ),
         ),
         ...a(
           E(`settings.section_display`),
@@ -4725,6 +4760,18 @@ function Dn() {
         ),
         ...a(
           E(`settings.section_more`),
+          i(
+            `star`,
+            3,
+            E(`settings.rate`),
+            () => {
+              __maybeReview(H.save, () => H.persist(), { force: !0 }).catch(
+                () => {},
+              );
+            },
+            void 0,
+            `setting-rate`,
+          ),
           i(
             `info`,
             0,
@@ -4792,9 +4839,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     },
   ];
 function Nn() {
+  let __spMap = {
+    bok: `album.species.2`,
+    shalik: `album.species.3`,
+    kak: `album.species.4`,
+    pecha: `album.species.5`,
+    machranga: `album.species.6`,
+    tia: `album.species.7`,
+    kokil: `album.species.8`,
+    bulbul: `album.species.9`,
+  };
   return [
     ...pn.map((e) => ({
-      name: `${e.name} (${e.species})`,
+      name: `${__spMap[e.kind] ? E(__spMap[e.kind]) : e.name} (${e.species})`,
       detail: `${e.recordist} · XC${e.xc} · ${e.country}`,
       license: e.license,
       text: async () =>
@@ -4806,7 +4863,7 @@ function Nn() {
         }),
     })),
     {
-      name: `Oriental Magpie-Robin (Copsychus saularis)`,
+      name: `${E(`album.species.1`)} (Copsychus saularis)`,
       detail: E(`about.doyel_synth`),
       license: ``,
     },
@@ -6542,12 +6599,15 @@ function kr(e) {
       },
       f = (n !== null && n + 1 < br.length) || (i !== null && i < 120) || o,
       h = () => {
+        (__maybeReview(H.save, () => H.persist(), { stars: t ?? 0 }).catch(
+          () => {},
+        ),
         n === null
           ? (gt(),
             H.router.go(`flight`, o ? { sky: 1 } : { level: (i ?? 0) + 1 }, {
               replace: !0,
             }))
-          : re(n + 1);
+          : re(n + 1));
       },
       v = f
         ? U(
@@ -7470,6 +7530,13 @@ async function Rr() {
     try {
       __initAds().catch(() => {});
     } catch {}
+    try {
+      __syncNotifs(
+        H.save?.settings?.notifications !== !1,
+        H.save?.settings?.lang ?? `en`,
+        !0,
+      ).catch(() => {});
+    } catch {}
   }
 }
 function zr() {
@@ -7488,7 +7555,20 @@ function Br(e) {
         U(
           `p`,
           { class: `md-typescale-body-large` },
-          `Something went wrong while loading.`,
+          (() => {
+            try {
+              ae(
+                re(
+                  navigator.languages?.length
+                    ? navigator.languages
+                    : [navigator.language],
+                ),
+              );
+              return E(`error.load`);
+            } catch {
+              return `Something went wrong while loading.`;
+            }
+          })(),
         ),
         U(
           `button`,
@@ -7497,7 +7577,13 @@ function Br(e) {
             attrs: { type: `button` },
             on: { click: () => location.reload() },
           },
-          `Retry`,
+          (() => {
+            try {
+              return E(`common.retry`);
+            } catch {
+              return `Retry`;
+            }
+          })(),
         ),
       ),
     ));

@@ -187,10 +187,11 @@ const manifestPath = path.join(appDir, "src", "main", "AndroidManifest.xml");
 if (fs.existsSync(manifestPath)) {
   let manifest = fs.readFileSync(manifestPath, "utf8");
 
-  // Ensure required permissions (VIBRATE, ACCESS_NETWORK_STATE, AD_ID)
+  // Ensure required permissions (VIBRATE, ACCESS_NETWORK_STATE, AD_ID, POST_NOTIFICATIONS)
   for (const perm of [
     "android.permission.VIBRATE",
     "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.POST_NOTIFICATIONS",
     "com.google.android.gms.permission.AD_ID",
   ]) {
     if (!manifest.includes(perm)) {
