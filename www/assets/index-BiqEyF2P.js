@@ -810,6 +810,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "invite.err_self": `You cannot use your own invite code.`,
     "invite.ok": `+{c} coins & +{h} hint claimed!`,
     "invite.share_bonus": `+{n} share bonus coins!`,
+    "leaderboard.rank": `Rank #{n}`,
+    "shop.title": `Coin & Hint Shop`,
+    "shop.balance": `{c} coins · {h} hints`,
+    "shop.buy_1": `30 coins → +1 Hint`,
+    "shop.buy_5": `120 coins → +5 Hints`,
+    "shop.ad_coins": `Watch ad (+20 Coins)`,
+    "shop.ad_hint": `Watch ad (+1 Hint)`,
+    "shop.coins_ok": `+20 coins earned!`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1168,6 +1176,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "invite.err_self": `নিজের কোড ব্যবহার করা যাবে না।`,
     "invite.ok": `+{c} কয়েন ও +{h} হিন্ট পেয়েছেন!`,
     "invite.share_bonus": `+{n} শেয়ার বোনাস কয়েন!`,
+    "leaderboard.rank": `র‍্যাঙ্ক #{n}`,
+    "shop.title": `কয়েন ও হিন্ট শপ`,
+    "shop.balance": `{c} কয়েন · {h} হিন্ট`,
+    "shop.buy_1": `৩০ কয়েন → +১ হিন্ট`,
+    "shop.buy_5": `১২০ কয়েন → +৫ হিন্ট`,
+    "shop.ad_coins": `বিজ্ঞাপন দেখুন (+২০ কয়েন)`,
+    "shop.ad_hint": `বিজ্ঞাপন দেখুন (+১ হিন্ট)`,
+    "shop.coins_ok": `+২০ কয়েন পেয়েছেন!`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1526,6 +1542,14 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "invite.err_self": `आप अपना खुद का कोड इस्तेमाल नहीं कर सकते।`,
     "invite.ok": `+{c} सिक्के और +{h} हिंट मिले!`,
     "invite.share_bonus": `+{n} शेयर बोनस सिक्के!`,
+    "leaderboard.rank": `रैंक #{n}`,
+    "shop.title": `सिक्के और हिंट शॉप`,
+    "shop.balance": `{c} सिक्के · {h} हिंट`,
+    "shop.buy_1": `30 सिक्के → +1 हिंट`,
+    "shop.buy_5": `120 सिक्के → +5 हिंट`,
+    "shop.ad_coins": `विज्ञापन देखें (+20 सिक्के)`,
+    "shop.ad_hint": `विज्ञापन देखें (+1 हिंट)`,
+    "shop.coins_ok": `+20 सिक्के मिले!`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1884,6 +1908,14 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "invite.err_self": `Kendi davet kodunu kullanamazsın.`,
     "invite.ok": `+{c} altın ve +{h} ipucu kazanıldı!`,
     "invite.share_bonus": `+{n} paylaşım bonusu!`,
+    "leaderboard.rank": `Sıran #{n}`,
+    "shop.title": `Altın & İpucu Mağazası`,
+    "shop.balance": `{c} altın · {h} ipucu`,
+    "shop.buy_1": `30 altın → +1 İpucu`,
+    "shop.buy_5": `120 altın → +5 İpucu`,
+    "shop.ad_coins": `Reklam izle (+20 Altın)`,
+    "shop.ad_hint": `Reklam izle (+1 İpucu)`,
+    "shop.coins_ok": `+20 altın kazanıldı!`,
   },
   ee = [`en`, `bn`, `hi`, `tr`],
   S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
@@ -4702,15 +4734,151 @@ function yn(e, t) {
     U(`div`, null, t ?? null),
   );
 }
+function __openShopDlg() {
+  let __bal = U(
+      `p`,
+      { class: `balance md-typescale-body-medium` },
+      E(`shop.balance`, {
+        c: D(H.save.wallet.coins),
+        h: D(H.save.wallet.hints),
+      }),
+    ),
+    __refresh = () => {
+      __bal.textContent = E(`shop.balance`, {
+        c: D(H.save.wallet.coins),
+        h: D(H.save.wallet.hints),
+      });
+      __b1.disabled = H.save.wallet.coins < 30;
+      __b5.disabled = H.save.wallet.coins < 120;
+    },
+    __buy = (cost, hints) => {
+      if (H.save.wallet.coins < cost) return;
+      wn(-cost);
+      H.save.wallet.hints = Math.min(1e5, (H.save.wallet.hints || 0) + hints);
+      H.persist();
+      _n(`wallet`);
+      z.coin();
+      V.success();
+      __refresh();
+      yt(E(`daily_login.toast_hints`, { n: hints }), `good`, 2000, `bottom`);
+    },
+    __b1 = U(
+      `button`,
+      {
+        class: `m-btn m-btn--m m-btn--filled btn-primary m-btn--wide m-state`,
+        attrs: { type: `button`, disabled: H.save.wallet.coins < 30 },
+        on: { click: () => __buy(30, 1) },
+      },
+      K(`bulb`),
+      E(`shop.buy_1`),
+    ),
+    __b5 = U(
+      `button`,
+      {
+        class: `m-btn m-btn--m m-btn--tonal btn-secondary m-btn--wide m-state`,
+        attrs: { type: `button`, disabled: H.save.wallet.coins < 120 },
+        on: { click: () => __buy(120, 5) },
+      },
+      K(`bulb`),
+      E(`shop.buy_5`),
+    ),
+    __adC = __isAdsSupported()
+      ? U(
+          `button`,
+          {
+            class: `m-btn m-btn--m m-btn--tonal btn-secondary btn-ad m-btn--wide m-state`,
+            attrs: { type: `button` },
+          },
+          K(`video`),
+          E(`shop.ad_coins`),
+        )
+      : null,
+    __adH = __isAdsSupported()
+      ? U(
+          `button`,
+          {
+            class: `m-btn m-btn--m m-btn--tonal btn-secondary btn-ad m-btn--wide m-state`,
+            attrs: { type: `button` },
+          },
+          K(`video`),
+          E(`shop.ad_hint`),
+        )
+      : null,
+    __dlg = mt(
+      U(
+        `div`,
+        { class: `dlg-body` },
+        U(`div`, { class: `dlg-hero` }, K(`coin`, `ic-coin`)),
+        U(
+          `h2`,
+          { class: `md-typescale-headline-small-emphasized` },
+          E(`shop.title`),
+        ),
+        __bal,
+        U(`div`, { class: `dlg-actions` }, __b1, __b5, __adC, __adH),
+      ),
+      { closeButton: !0, label: E(`shop.title`), testId: `dialog-shop` },
+    ),
+    __bindAd = (btn, labelKey, onReward) => {
+      btn &&
+        btn.addEventListener(`click`, async () => {
+          if (__dlg.closed || btn.disabled) return;
+          btn.disabled = !0;
+          btn.textContent = E(`ad.loading`);
+          let res = await __showRewardedAd({
+            onPause: () => z.suspend(),
+            onResume: () => z.resume(),
+          });
+          if (res.status === `rewarded`) {
+            onReward();
+            z.coin();
+            V.success();
+            if (!__dlg.closed) __refresh();
+          } else if (!__dlg.closed) {
+            yt(
+              E(
+                res.status === `cancelled`
+                  ? `ad.reward_cancelled`
+                  : `ad.not_ready`,
+              ),
+              `info`,
+              2200,
+              `bottom`,
+            );
+          }
+          if (!__dlg.closed) {
+            btn.disabled = !1;
+            btn.textContent = ``;
+            btn.append(K(`video`), E(labelKey));
+          }
+        });
+    };
+  __bindAd(__adC, `shop.ad_coins`, () => {
+    wn(20);
+    yt(E(`shop.coins_ok`), `good`, 2200, `bottom`);
+  });
+  __bindAd(__adH, `shop.ad_hint`, () => {
+    H.save.wallet.hints = Math.min(1e5, (H.save.wallet.hints || 0) + 1);
+    H.persist();
+    _n(`wallet`);
+    yt(E(`ad.reward_hint_ok`), `good`, 2200, `bottom`);
+  });
+}
 function bn() {
   let e = U(`b`, null, D(H.save.wallet.coins)),
     t = U(
-      `div`,
+      `button`,
       {
-        class: `m-chip coin-pill md-typescale-label-large-emphasized`,
+        class: `m-chip coin-pill md-typescale-label-large-emphasized m-state`,
         attrs: {
+          type: `button`,
           "aria-label": E(`a11y.coins`, { n: H.save.wallet.coins }),
           "data-testid": `coin-balance`,
+        },
+        on: {
+          click: () => {
+            (z.tick(), __openShopDlg());
+          },
         },
       },
       K(`coin`, `ic-coin`),
@@ -4802,7 +4970,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.5.1`;
+var Tn = `0.6.0`;
 function En() {
   return Tn;
 }
@@ -5010,10 +5178,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       text: jn(`Copyright (c) 2017-present Drifty Co.`),
     },
     {
-      name: `Capacitor App, Haptics, Preferences, Status Bar, Splash Screen`,
+      name: `Capacitor App, Haptics, Local Notifications, Preferences, Share, Status Bar, Splash Screen`,
       detail: `Copyright 2020-present Ionic`,
       license: `MIT`,
       text: jn(`Copyright 2020-present Ionic`),
+    },
+    {
+      name: `Capacitor Community AdMob & In-App Review`,
+      detail: `Copyright (c) Capacitor Community`,
+      license: `MIT`,
+      text: jn(`Copyright (c) Capacitor Community`),
     },
   ];
 function Nn() {
@@ -8017,7 +8191,11 @@ function __renderLeaderboard() {
               { class: `md-typescale-title-medium-emphasized` },
               E(`leaderboard.your_score`, { n: D(stats.score) }),
             ),
-            U(`span`, { class: `md-typescale-label-large` }, `★ ${D(stats.totalStars)}`),
+            U(
+              `span`,
+              { class: `md-typescale-label-large` },
+              `${E(`leaderboard.rank`, { n: D(entries.find((r) => r.isMe)?.rank ?? entries.length) })} · ★ ${D(stats.totalStars)}`,
+            ),
           ),
           U(
             `div`,
