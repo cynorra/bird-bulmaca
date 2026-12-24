@@ -1,13 +1,15 @@
-// Auto-synced from app-meta.json by scripts/configure-android.mjs
+// Auto-synced from app-meta.json
 export const AD_CONFIG = {
-  appId: "ca-app-pub-3940256099942544~3347511713",
-  bannerId: "ca-app-pub-3940256099942544/6300978111",
-  interstitialId: "ca-app-pub-3940256099942544/1033173712",
-  rewardedId: "ca-app-pub-3940256099942544/5224354917",
+  appId: "ca-app-pub-4674211063760769~7243737486",
+  bannerId: "ca-app-pub-4674211063760769/7234843672",
+  interstitialId: "ca-app-pub-4674211063760769/6547759602",
+  rewardedId: "ca-app-pub-4674211063760769/3304492476",
+  interstitialType: "rewarded_interstitial",
   iosBannerId: "ca-app-pub-3940256099942544/2934735716",
   iosInterstitialId: "ca-app-pub-3940256099942544/4411468910",
   iosRewardedId: "ca-app-pub-3940256099942544/1712485313",
-  isTesting: true,
+  iosInterstitialType: "interstitial",
+  isTesting: false,
   interstitialMinLevels: 2,
   interstitialEveryLevels: 2,
   interstitialCooldownMs: 60000,

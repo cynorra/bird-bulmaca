@@ -27,8 +27,17 @@ const RewardEvents = {
   FailedToLoad: "onRewardedVideoAdFailedToLoad",
   Showed: "onRewardedVideoAdShowed",
   FailedToShow: "onRewardedVideoAdFailedToShow",
-  Rewarded: "onRewardedVideoAdRewarded",
+  Rewarded: "onRewardedVideoAdReward",
   Dismissed: "onRewardedVideoAdDismissed",
+};
+
+const RewardInterstitialEvents = {
+  Loaded: "onRewardedInterstitialAdLoaded",
+  FailedToLoad: "onRewardedInterstitialAdFailedToLoad",
+  Showed: "onRewardedInterstitialAdShowed",
+  FailedToShow: "onRewardedInterstitialAdFailedToShow",
+  Rewarded: "onRewardedInterstitialAdReward",
+  Dismissed: "onRewardedInterstitialAdDismissed",
 };
 
 let plugin = null;
@@ -77,6 +86,17 @@ function getAdId(kind) {
   return "";
 }
 
+function isRewardedInterstitial() {
+  const isIos = getPlatform() === "ios";
+  const t = isIos ? AD_CONFIG.iosInterstitialType : AD_CONFIG.interstitialType;
+  return t === "rewarded_interstitial";
+}
+
+function isTestingMode() {
+  // iOS still uses test IDs until real iOS AdMob IDs are configured
+  return getPlatform() === "ios" ? true : Boolean(AD_CONFIG.isTesting);
+}
+
 function getAdMobPlugin() {
   if (plugin) return plugin;
   const cap = getCapacitor();
@@ -115,6 +135,14 @@ async function bindListeners(admob) {
       interstitialReady = false;
       interstitialLoading = false;
     });
+    await admob.addListener(RewardInterstitialEvents.Loaded, () => {
+      interstitialReady = true;
+      interstitialLoading = false;
+    });
+    await admob.addListener(RewardInterstitialEvents.FailedToLoad, () => {
+      interstitialReady = false;
+      interstitialLoading = false;
+    });
     await admob.addListener(RewardEvents.Loaded, () => {
       rewardedReady = true;
       rewardedLoading = false;
@@ -137,10 +165,17 @@ async function prepareInterstitial() {
   if (!admob) return false;
   interstitialLoading = true;
   try {
-    await admob.prepareInterstitial({
-      adId,
-      isTesting: Boolean(AD_CONFIG.isTesting),
-    });
+    if (isRewardedInterstitial() && typeof admob.prepareRewardInterstitialAd === "function") {
+      await admob.prepareRewardInterstitialAd({
+        adId,
+        isTesting: isTestingMode(),
+      });
+    } else {
+      await admob.prepareInterstitial({
+        adId,
+        isTesting: isTestingMode(),
+      });
+    }
     interstitialReady = true;
     interstitialLoading = false;
     return true;
@@ -163,7 +198,7 @@ async function prepareRewarded() {
   try {
     await admob.prepareRewardVideoAd({
       adId,
-      isTesting: Boolean(AD_CONFIG.isTesting),
+      isTesting: isTestingMode(),
     });
     rewardedReady = true;
     rewardedLoading = false;
@@ -188,7 +223,7 @@ export async function showBanner() {
       adSize: BannerAdSize.ADAPTIVE_BANNER,
       position: BannerAdPosition.BOTTOM_CENTER,
       margin: 0,
-      isTesting: Boolean(AD_CONFIG.isTesting),
+      isTesting: isTestingMode(),
     });
     bannerShown = true;
   } catch (err) {
@@ -231,7 +266,7 @@ export async function initAds() {
     }
     try {
       await admob.initialize({
-        initializeForTesting: Boolean(AD_CONFIG.isTesting),
+        initializeForTesting: isTestingMode(),
       });
     } catch (err) {
       console.warn("[AdMob] initialize warning:", err);
@@ -390,6 +425,11 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
   let dismissSub = null;
   let failSub = null;
   let timer = null;
+  const useRewardedInt = isRewardedInterstitial() && typeof admob.showRewardInterstitialAd === "function";
+  const wasBannerShown = bannerShown;
+  if (wasBannerShown) {
+    await hideBanner();
+  }
 
   const cleanup = async () => {
     if (timer) clearTimeout(timer);
@@ -398,6 +438,9 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
     try { hooks.onResume?.(); } catch {}
     interstitialReady = false;
     interstitialInFlight = false;
+    if (wasBannerShown) {
+      setTimeout(() => { showBanner().catch(() => {}); }, 400);
+    }
     setTimeout(() => { prepareInterstitial().catch(() => {}); }, 800);
   };
 
@@ -410,12 +453,17 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
     };
 
     try {
-      dismissSub = await admob.addListener(InterstitialEvents.Dismissed, () => finish(true));
-      failSub = await admob.addListener(InterstitialEvents.FailedToShow, () => finish(false));
+      const ev = useRewardedInt ? RewardInterstitialEvents : InterstitialEvents;
+      dismissSub = await admob.addListener(ev.Dismissed, () => finish(true));
+      failSub = await admob.addListener(ev.FailedToShow, () => finish(false));
       timer = setTimeout(() => finish(false), 30000);
 
       try { hooks.onPause?.(); } catch {}
-      await admob.showInterstitial();
+      if (useRewardedInt) {
+        await admob.showRewardInterstitialAd();
+      } else {
+        await admob.showInterstitial();
+      }
       levelsCompletedSinceAd = 0;
       lastInterstitialAt = Date.now();
     } catch (err) {

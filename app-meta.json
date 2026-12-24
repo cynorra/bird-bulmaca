@@ -5,13 +5,15 @@
   "screenOrientation": "portrait",
   "studio": "Cynora",
   "privacyUrl": "https://cynorra.github.io/bird-bulmaca/privacy/",
-  "admobAppId": "ca-app-pub-3940256099942544~3347511713",
-  "admobBannerId": "ca-app-pub-3940256099942544/6300978111",
-  "admobInterstitialId": "ca-app-pub-3940256099942544/1033173712",
-  "admobRewardedId": "ca-app-pub-3940256099942544/5224354917",
+  "admobAppId": "ca-app-pub-4674211063760769~7243737486",
+  "admobBannerId": "ca-app-pub-4674211063760769/7234843672",
+  "admobInterstitialId": "ca-app-pub-4674211063760769/6547759602",
+  "admobRewardedId": "ca-app-pub-4674211063760769/3304492476",
+  "interstitialType": "rewarded_interstitial",
   "iosAdmobAppId": "ca-app-pub-3940256099942544~1458002511",
   "iosAdmobBannerId": "ca-app-pub-3940256099942544/2934735716",
   "iosAdmobInterstitialId": "ca-app-pub-3940256099942544/4411468910",
   "iosAdmobRewardedId": "ca-app-pub-3940256099942544/1712485313",
-  "admobTestMode": true
+  "iosInterstitialType": "interstitial",
+  "admobTestMode": false
 }
