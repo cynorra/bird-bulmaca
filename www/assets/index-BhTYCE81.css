@@ -2755,3 +2755,103 @@ b {
   gap: 4px;
   font-weight: 700;
 }
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--b);
+  color: var(--4);
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-height: 38px;
+}
+.share-btn.wa {
+  background: #1b8f48;
+  color: #fff;
+}
+.share-btn.x {
+  background: #14171a;
+  color: #fff;
+}
+.social-page .scroll {
+  padding-bottom: calc(var(--sa-bottom) + 24px + var(--ad-banner-h, 0px));
+}
+.invite-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--7);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.invite-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--l);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.invite-redeem {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.invite-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--8);
+  background: var(--w);
+  color: var(--4);
+  font: inherit;
+  text-transform: uppercase;
+}
+.lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--7);
+}
+.lb-row.me {
+  background: var(--z);
+  color: var(--10);
+  box-shadow: inset 0 0 0 2px var(--1);
+}
+.lb-rank {
+  width: 28px;
+  text-align: center;
+  font-weight: 800;
+}
+.lb-name {
+  flex: 1;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-score {
+  font-weight: 800;
+}

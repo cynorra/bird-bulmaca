@@ -11,6 +11,15 @@ import {
   getLoginStreakStatus as __getLoginStatus,
   claimDailyLoginReward as __claimLoginReward,
 } from "./daily-login.js";
+import {
+  ensureReferralState as __ensureRef,
+  calculatePlayerStats as __calcStats,
+  buildLeaderboardEntries as __buildLeaderboard,
+  redeemReferralCode as __redeemRef,
+  grantInviteShareBonus as __grantShareBonus,
+  copyText as __copyText,
+  shareContent as __shareContent,
+} from "./social.js";
 var e;
 (function (e) {
   ((e.Unimplemented = `UNIMPLEMENTED`), (e.Unavailable = `UNAVAILABLE`));
@@ -778,6 +787,29 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "daily_login.toast_coins": `+{n} coins!`,
     "daily_login.toast_hints": `+{n} hints!`,
     "daily_login.toast_both": `+{c} coins & +{h} hints!`,
+    "social.share_score": `Share score`,
+    "social.share_more": `Instagram / TikTok / More`,
+    "social.share_msg": `I cleared Level {level} in Bird Escape Puzzle with {stars} stars! Total Score: {score}. Can you beat me?`,
+    "social.share_lb_msg": `My Bird Escape Puzzle score is {score} ({stars} stars)! Think you can top the leaderboard?`,
+    "social.copied": `Copied!`,
+    "leaderboard.title": `Leaderboard`,
+    "leaderboard.btn": `Leaderboard & Invite`,
+    "leaderboard.your_score": `Your Score: {n}`,
+    "leaderboard.you": `You`,
+    "leaderboard.pts": `{n} pts`,
+    "invite.title": `Invite Friends & Earn`,
+    "invite.sub": `Share your code! Get +{sb} coins per invite share & friends give +{c} coins + {h} hint.`,
+    "invite.your_code": `Your code`,
+    "invite.copy": `Copy`,
+    "invite.share": `Invite`,
+    "invite.msg": `Join me in Bird Escape Puzzle! Use my invite code {code} to get free rewards:`,
+    "invite.placeholder": `Enter friend's code (BIRD-...)`,
+    "invite.redeem": `Claim`,
+    "invite.already": `You already claimed a referral code.`,
+    "invite.err_invalid": `Enter a valid code (e.g. BIRD-ABC123).`,
+    "invite.err_self": `You cannot use your own invite code.`,
+    "invite.ok": `+{c} coins & +{h} hint claimed!`,
+    "invite.share_bonus": `+{n} share bonus coins!`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1113,6 +1145,29 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "daily_login.toast_coins": `+{n} কয়েন!`,
     "daily_login.toast_hints": `+{n} হিন্ট!`,
     "daily_login.toast_both": `+{c} কয়েন ও +{h} হিন্ট!`,
+    "social.share_score": `স্কোর শেয়ার করুন`,
+    "social.share_more": `Instagram / TikTok / আরও`,
+    "social.share_msg": `আমি Bird Escape Puzzle-এ {stars} তারা নিয়ে লেভেল {level} জিতেছি! মোট স্কোর: {score}!`,
+    "social.share_lb_msg": `Bird Escape Puzzle-এ আমার স্কোর {score} ({stars} তারা)! আমাকে হারাতে পারবে?`,
+    "social.copied": `কপি হয়েছে!`,
+    "leaderboard.title": `লিডারবোর্ড`,
+    "leaderboard.btn": `লিডারবোর্ড ও আমন্ত্রণ`,
+    "leaderboard.your_score": `আপনার স্কোর: {n}`,
+    "leaderboard.you": `আপনি`,
+    "leaderboard.pts": `{n} পয়েন্ট`,
+    "invite.title": `বন্ধু আমন্ত্রণ ও পুরস্কার`,
+    "invite.sub": `কোড শেয়ার করুন! শেয়ারে +{sb} কয়েন এবং কোডে +{c} কয়েন ও {h} হিন্ট পান।`,
+    "invite.your_code": `আপনার কোড`,
+    "invite.copy": `কপি`,
+    "invite.share": `আমন্ত্রণ`,
+    "invite.msg": `Bird Escape Puzzle খেলো! আমার কোড {code} ব্যবহার করে ফ্রি পুরস্কার নাও:`,
+    "invite.placeholder": `বন্ধুর কোড লিখুন (BIRD-...)`,
+    "invite.redeem": `নিন`,
+    "invite.already": `আপনি ইতিমধ্যে একটি কোড ব্যবহার করেছেন।`,
+    "invite.err_invalid": `সঠিক কোড দিন (যেমন BIRD-ABC123)।`,
+    "invite.err_self": `নিজের কোড ব্যবহার করা যাবে না।`,
+    "invite.ok": `+{c} কয়েন ও +{h} হিন্ট পেয়েছেন!`,
+    "invite.share_bonus": `+{n} শেয়ার বোনাস কয়েন!`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1448,6 +1503,29 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "daily_login.toast_coins": `+{n} सिक्के!`,
     "daily_login.toast_hints": `+{n} हिंट!`,
     "daily_login.toast_both": `+{c} सिक्के और +{h} हिंट!`,
+    "social.share_score": `स्कोर शेयर करें`,
+    "social.share_more": `Instagram / TikTok / अन्य`,
+    "social.share_msg": `मैंने Bird Escape Puzzle में {stars} सितारों के साथ लेवल {level} पार किया! कुल स्कोर: {score}!`,
+    "social.share_lb_msg": `Bird Escape Puzzle में मेरा स्कोर {score} ({stars} सितारे) है! क्या आप मुझे हरा सकते हैं?`,
+    "social.copied": `कॉपी हो गया!`,
+    "leaderboard.title": `लीडरबोर्ड`,
+    "leaderboard.btn": `लीडरबोर्ड और आमंत्रण`,
+    "leaderboard.your_score": `आपका स्कोर: {n}`,
+    "leaderboard.you": `आप`,
+    "leaderboard.pts": `{n} अंक`,
+    "invite.title": `दोस्तों को बुलाएं और जीतें`,
+    "invite.sub": `कोड शेयर करें! शेयर पर +{sb} सिक्के और कोड से +{c} सिक्के व {h} हिंट पाएं।`,
+    "invite.your_code": `आपका कोड`,
+    "invite.copy": `कॉपी`,
+    "invite.share": `आमंत्रित करें`,
+    "invite.msg": `Bird Escape Puzzle खेलें! मेरा कोड {code} इस्तेमाल करें और मुफ़्त इनाम पाएं:`,
+    "invite.placeholder": `दोस्त का कोड डालें (BIRD-...)`,
+    "invite.redeem": `लें`,
+    "invite.already": `आप पहले ही रेफरल कोड इस्तेमाल कर चुके हैं।`,
+    "invite.err_invalid": `मान्य कोड डालें (जैसे BIRD-ABC123)।`,
+    "invite.err_self": `आप अपना खुद का कोड इस्तेमाल नहीं कर सकते।`,
+    "invite.ok": `+{c} सिक्के और +{h} हिंट मिले!`,
+    "invite.share_bonus": `+{n} शेयर बोनस सिक्के!`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1783,6 +1861,29 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "daily_login.toast_coins": `+{n} altın!`,
     "daily_login.toast_hints": `+{n} ipucu!`,
     "daily_login.toast_both": `+{c} altın ve +{h} ipucu!`,
+    "social.share_score": `Skorunu paylaş`,
+    "social.share_more": `Instagram / TikTok / Diğer`,
+    "social.share_msg": `Bird Escape Puzzle'da {level}. bölümü {stars} yıldızla geçtim! Toplam Puanım: {score}. Beni geçebilir misin?`,
+    "social.share_lb_msg": `Bird Escape Puzzle'da toplam puanım {score} ({stars} yıldız)! Skor tablosunda beni geçebilir misin?`,
+    "social.copied": `Kopyalandı!`,
+    "leaderboard.title": `Skor Tablosu`,
+    "leaderboard.btn": `Skor Tablosu & Davet`,
+    "leaderboard.your_score": `Puanın: {n}`,
+    "leaderboard.you": `Sen`,
+    "leaderboard.pts": `{n} puan`,
+    "invite.title": `Arkadaşını Davet Et & Kazan`,
+    "invite.sub": `Kodunu paylaş! Paylaşımda +{sb} altın, davet koduyla +{c} altın ve {h} ipucu kazan.`,
+    "invite.your_code": `Davet kodun`,
+    "invite.copy": `Kopyala`,
+    "invite.share": `Davet Et`,
+    "invite.msg": `Bird Escape Puzzle'a katıl! Davet kodum {code} ile ücretsiz ödül kazan:`,
+    "invite.placeholder": `Arkadaş kodu gir (BIRD-...)`,
+    "invite.redeem": `Al`,
+    "invite.already": `Zaten bir davet kodu kullandın.`,
+    "invite.err_invalid": `Geçerli bir kod gir (örn. BIRD-ABC123).`,
+    "invite.err_self": `Kendi davet kodunu kullanamazsın.`,
+    "invite.ok": `+{c} altın ve +{h} ipucu kazanıldı!`,
+    "invite.share_bonus": `+{n} paylaşım bonusu!`,
   },
   ee = [`en`, `bn`, `hi`, `tr`],
   S = { en: `English`, bn: `বাংলা`, hi: `हिन्दी`, tr: `Türkçe` },
@@ -2049,6 +2150,24 @@ function Ce(e, t) {
           ? r.loginStreak.lastClaimDate
           : ``,
       totalClaims: M(A(r.loginStreak) ? r.loginStreak.totalClaims : 0, 0, 0, d),
+    },
+    referral: {
+      myCode:
+        typeof (A(r.referral) ? r.referral.myCode : null) == `string` &&
+        /^BIRD-[A-Z0-9]{6}$/.test(r.referral.myCode)
+          ? r.referral.myCode
+          : ``,
+      redeemedCode:
+        typeof (A(r.referral) ? r.referral.redeemedCode : null) == `string` &&
+        /^BIRD-[A-Z0-9]{6}$/.test(r.referral.redeemedCode)
+          ? r.referral.redeemedCode
+          : ``,
+      shareCount: M(A(r.referral) ? r.referral.shareCount : 0, 0, 0, 100),
+      lastShareDate:
+        typeof (A(r.referral) ? r.referral.lastShareDate : null) == `string` &&
+        he.test(r.referral.lastShareDate)
+          ? r.referral.lastShareDate
+          : ``,
     },
     birds: we(r.birds),
   };
@@ -3483,6 +3602,13 @@ var lt = `M12 20.6s-7.6-4.5-9.5-9.2C1.2 8.2 3 4.9 6.5 4.9c2.1 0 3.6 1.1 4.6 2.6.
     chevronRight: W(G(`M9.5 5.5L16 12l-6.5 6.5`, 2.8)),
     chevronLeft: W(G(`M14.5 5.5L8 12l6.5 6.5`, 2.8)),
     gear: W(ct()),
+    share: W(
+      `<circle cx="18" cy="5.5" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="18.5" r="2.6" fill="currentColor"/>` +
+        G(`M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1`, 2.1),
+    ),
+    copy: W(
+      `<rect x="8.5" y="8.5" width="11" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v9.6A2.2 2.2 0 0 0 6.2 18h2.3" fill="none" stroke="currentColor" stroke-width="2"/>`,
+    ),
     gift: W(
       `<rect x="3.5" y="8" width="17" height="4" rx="1.4" fill="currentColor"/><path d="M5 12h14v7.2a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 19.2V12z" fill="currentColor" opacity=".88"/><path d="M12 8v13" stroke="var(--7,#fff)" stroke-width="2"/><path d="M12 8c-1.8-3.4-5.2-3.4-5.2-1.2C6.8 8 9.2 8 12 8zm0 0c1.8-3.4 5.2-3.4 5.2-1.2C17.2 8 14.8 8 12 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
     ),
@@ -4676,7 +4802,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.4.2`;
+var Tn = `0.5.0`;
 function En() {
   return Tn;
 }
@@ -6825,6 +6951,41 @@ function kr(e) {
         w ? U(`p`, { class: `md-typescale-body-medium` }, w) : null,
         s,
         S,
+        (() => {
+          let __st = __calcStats(H.save),
+            __msg = E(`social.share_msg`, {
+              level: D(i ?? l + 1),
+              stars: D(t ?? 3),
+              score: D(__st.score),
+            }),
+            __mk = (lbl, ch, cls = ``) =>
+              U(
+                `button`,
+                {
+                  class: `share-btn m-state ${cls}`.trim(),
+                  attrs: { type: `button` },
+                  on: {
+                    click: () => {
+                      (z.tick(),
+                        __shareContent({
+                          title: Y.storeTitle,
+                          text: __msg,
+                          channel: ch,
+                        }));
+                    },
+                  },
+                },
+                ch === `native` ? K(`share`) : null,
+                lbl,
+              );
+          return U(
+            `div`,
+            { class: `share-row`, attrs: { "data-testid": `win-share-row` } },
+            __mk(`WhatsApp`, `whatsapp`, `wa`),
+            __mk(`X`, `x`, `x`),
+            __mk(E(`social.share_more`), `native`),
+          );
+        })(),
         U(`div`, { class: `dlg-actions` }, y, v, x, ee),
       ),
       { dismissible: !1, label: te, testId: `flight-win` },
@@ -7394,6 +7555,23 @@ function Ar() {
                 class: `m-icon-btn icon-btn m-icon-btn--touch m-icon-btn--outlined m-state`,
                 attrs: {
                   type: `button`,
+                  "aria-label": E(`leaderboard.btn`),
+                  "data-testid": `home-leaderboard`,
+                },
+                on: {
+                  click: () => {
+                    (z.tick(), H.router.go(`leaderboard`));
+                  },
+                },
+              },
+              K(`trophy`),
+            ),
+            U(
+              `button`,
+              {
+                class: `m-icon-btn icon-btn m-icon-btn--touch m-icon-btn--outlined m-state`,
+                attrs: {
+                  type: `button`,
                   "aria-label": E(`a11y.settings`),
                   "data-testid": `home-settings`,
                 },
@@ -7669,6 +7847,230 @@ function Fr(e) {
     }
   );
 }
+
+function __renderLeaderboard() {
+  let e = H.save,
+    ref = __ensureRef(e, () => H.persist()),
+    stats = __calcStats(e),
+    entries = __buildLeaderboard(e, E(`leaderboard.you`)),
+    codeInput = U(`input`, {
+      class: `invite-input`,
+      attrs: {
+        type: `text`,
+        maxlength: `12`,
+        placeholder: E(`invite.placeholder`),
+        value: ref.redeemedCode || ``,
+        disabled: !!ref.redeemedCode,
+      },
+    }),
+    redeemBtn = U(
+      `button`,
+      {
+        class: `m-btn m-btn--m m-btn--filled btn-primary m-state`,
+        attrs: { type: `button`, disabled: !!ref.redeemedCode },
+      },
+      E(ref.redeemedCode ? `daily_login.claimed` : `invite.redeem`),
+    );
+
+  redeemBtn.addEventListener(`click`, () => {
+    if (redeemBtn.disabled) return;
+    let res = __redeemRef(e, codeInput.value, wn, () => H.persist(), _n);
+    if (res.ok) {
+      codeInput.disabled = !0;
+      redeemBtn.disabled = !0;
+      redeemBtn.textContent = E(`daily_login.claimed`);
+      z.coin();
+      V.success();
+      yt(
+        E(`invite.ok`, { c: res.coins, h: res.hints }),
+        `good`,
+        2600,
+        `bottom`,
+      );
+    } else {
+      V.warning();
+      let msgKey =
+        res.reason === `self`
+          ? `invite.err_self`
+          : res.reason === `already`
+            ? `invite.already`
+            : `invite.err_invalid`;
+      yt(E(msgKey), `info`, 2400, `bottom`);
+    }
+  });
+
+  let inviteText = E(`invite.msg`, { code: ref.myCode }),
+    doInviteShare = async (ch) => {
+      z.tick();
+      let ok = await __shareContent({
+        title: Y.storeTitle,
+        text: inviteText,
+        channel: ch,
+      });
+      if (ok) {
+        let bonus = __grantShareBonus(
+          e,
+          H.todayISO(),
+          wn,
+          () => H.persist(),
+          _n,
+        );
+        if (bonus > 0) {
+          z.coin();
+          yt(E(`invite.share_bonus`, { n: bonus }), `good`, 2400, `bottom`);
+        }
+      }
+    },
+    lbMsg = E(`social.share_lb_msg`, {
+      score: D(stats.score),
+      stars: D(stats.totalStars),
+    }),
+    doScoreShare = (ch) => {
+      z.tick();
+      __shareContent({ title: Y.storeTitle, text: lbMsg, channel: ch });
+    };
+
+  return {
+    el: U(
+      `section`,
+      { class: `social-page` },
+      U(
+        `div`,
+        { class: `page scroll` },
+        yn(E(`leaderboard.title`), bn()),
+        U(
+          `div`,
+          { class: `invite-card` },
+          U(
+            `h2`,
+            { class: `md-typescale-title-medium-emphasized` },
+            E(`invite.title`),
+          ),
+          U(
+            `p`,
+            { class: `md-typescale-body-small` },
+            E(`invite.sub`, { sb: 25, c: 50, h: 1 }),
+          ),
+          U(
+            `div`,
+            { class: `invite-code-box` },
+            U(`span`, null, `${E(`invite.your_code`)}: ${ref.myCode}`),
+            U(
+              `button`,
+              {
+                class: `m-btn m-btn--text m-state`,
+                attrs: { type: `button` },
+                on: {
+                  click: async () => {
+                    z.tick();
+                    (await __copyText(ref.myCode)) &&
+                      yt(E(`social.copied`), `good`, 1800, `bottom`);
+                  },
+                },
+              },
+              K(`copy`),
+              E(`invite.copy`),
+            ),
+          ),
+          U(
+            `div`,
+            { class: `share-row` },
+            U(
+              `button`,
+              {
+                class: `share-btn wa m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doInviteShare(`whatsapp`) },
+              },
+              `WhatsApp`,
+            ),
+            U(
+              `button`,
+              {
+                class: `share-btn x m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doInviteShare(`x`) },
+              },
+              `X`,
+            ),
+            U(
+              `button`,
+              {
+                class: `share-btn m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doInviteShare(`native`) },
+              },
+              K(`share`),
+              E(`invite.share`),
+            ),
+          ),
+          U(`div`, { class: `invite-redeem` }, codeInput, redeemBtn),
+        ),
+        U(
+          `div`,
+          { class: `invite-card` },
+          U(
+            `div`,
+            { class: `home-top` },
+            U(
+              `h2`,
+              { class: `md-typescale-title-medium-emphasized` },
+              E(`leaderboard.your_score`, { n: D(stats.score) }),
+            ),
+            U(`span`, { class: `md-typescale-label-large` }, `★ ${D(stats.totalStars)}`),
+          ),
+          U(
+            `div`,
+            { class: `share-row` },
+            U(
+              `button`,
+              {
+                class: `share-btn wa m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doScoreShare(`whatsapp`) },
+              },
+              `WhatsApp`,
+            ),
+            U(
+              `button`,
+              {
+                class: `share-btn x m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doScoreShare(`x`) },
+              },
+              `X`,
+            ),
+            U(
+              `button`,
+              {
+                class: `share-btn m-state`,
+                attrs: { type: `button` },
+                on: { click: () => doScoreShare(`native`) },
+              },
+              K(`share`),
+              E(`social.share_more`),
+            ),
+          ),
+        ),
+        U(
+          `div`,
+          { class: `lb-list` },
+          ...entries.map((row) =>
+            U(
+              `div`,
+              { class: `lb-row${row.isMe ? ` me` : ``}` },
+              U(`span`, { class: `lb-rank` }, `#${D(row.rank)}`),
+              U(`span`, { class: `lb-name` }, row.name),
+              U(`span`, { class: `lb-score` }, E(`leaderboard.pts`, { n: D(row.score) })),
+            ),
+          ),
+        ),
+      ),
+    ),
+    destroy() {},
+  };
+}
+
 function Ir() {
   return ht() ? !0 : H.router.back();
 }
@@ -7820,6 +8222,7 @@ async function Vr() {
     n.register(`daily`, () => rr()),
     n.register(`settings`, () => Dn()),
     n.register(`about`, () => Rn()),
+    n.register(`leaderboard`, () => __renderLeaderboard()),
     Lr(),
     n.go(`home`),
     zr(),
