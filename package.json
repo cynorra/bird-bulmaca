@@ -1,12 +1,15 @@
 {
   "name": "bird-bulmaca",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Bird Escape: Brain Puzzle Game - Capacitor Android puzzle game by Cynora",
+  "description": "Bird Escape: Brain Puzzle Game - Capacitor Android & iOS puzzle game by Cynora",
   "scripts": {
     "configure:android": "node scripts/configure-android.mjs",
+    "configure:ios": "node scripts/configure-ios.mjs",
     "cap:add:android": "npx cap add android && node scripts/configure-android.mjs",
-    "cap:sync": "node scripts/configure-android.mjs && npx cap sync android"
+    "cap:add:ios": "npx cap add ios && node scripts/configure-ios.mjs",
+    "cap:sync": "node scripts/configure-android.mjs && npx cap sync android",
+    "cap:sync:ios": "node scripts/configure-ios.mjs && npx cap sync ios"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",
@@ -15,6 +18,7 @@
     "@capacitor/app": "^8.1.3",
     "@capacitor/core": "^8.7.2",
     "@capacitor/haptics": "^8.0.3",
+    "@capacitor/ios": "^8.7.2",
     "@capacitor/local-notifications": "^8.3.2",
     "@capacitor/preferences": "^8.0.2",
     "@capacitor/share": "^8.0.4",

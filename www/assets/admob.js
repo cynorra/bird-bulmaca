@@ -58,6 +58,23 @@ function isNative() {
   }
 }
 
+function getPlatform() {
+  try {
+    const cap = getCapacitor();
+    return typeof cap?.getPlatform === "function" ? cap.getPlatform() : "web";
+  } catch {
+    return "web";
+  }
+}
+
+function getAdId(kind) {
+  const isIos = getPlatform() === "ios";
+  if (kind === "banner") return (isIos ? AD_CONFIG.iosBannerId : AD_CONFIG.bannerId) || AD_CONFIG.bannerId || "";
+  if (kind === "interstitial") return (isIos ? AD_CONFIG.iosInterstitialId : AD_CONFIG.interstitialId) || AD_CONFIG.interstitialId || "";
+  if (kind === "rewarded") return (isIos ? AD_CONFIG.iosRewardedId : AD_CONFIG.rewardedId) || AD_CONFIG.rewardedId || "";
+  return "";
+}
+
 function getAdMobPlugin() {
   if (plugin) return plugin;
   const cap = getCapacitor();
@@ -110,7 +127,8 @@ async function bindListeners(admob) {
 }
 
 async function prepareInterstitial() {
-  if (!isNative() || !initialized || !AD_CONFIG.interstitialId) return false;
+  const adId = getAdId("interstitial");
+  if (!isNative() || !initialized || !adId) return false;
   if (interstitialReady) return true;
   if (interstitialLoading) return false;
   const admob = getAdMobPlugin();
@@ -118,7 +136,7 @@ async function prepareInterstitial() {
   interstitialLoading = true;
   try {
     await admob.prepareInterstitial({
-      adId: AD_CONFIG.interstitialId,
+      adId,
       isTesting: Boolean(AD_CONFIG.isTesting),
     });
     interstitialReady = true;
@@ -133,7 +151,8 @@ async function prepareInterstitial() {
 }
 
 async function prepareRewarded() {
-  if (!isNative() || !initialized || !AD_CONFIG.rewardedId) return false;
+  const adId = getAdId("rewarded");
+  if (!isNative() || !initialized || !adId) return false;
   if (rewardedReady) return true;
   if (rewardedLoading) return false;
   const admob = getAdMobPlugin();
@@ -141,7 +160,7 @@ async function prepareRewarded() {
   rewardedLoading = true;
   try {
     await admob.prepareRewardVideoAd({
-      adId: AD_CONFIG.rewardedId,
+      adId,
       isTesting: Boolean(AD_CONFIG.isTesting),
     });
     rewardedReady = true;
@@ -156,12 +175,13 @@ async function prepareRewarded() {
 }
 
 export async function showBanner() {
-  if (!isNative() || !initialized || bannerShown || !AD_CONFIG.bannerId) return;
+  const adId = getAdId("banner");
+  if (!isNative() || !initialized || bannerShown || !adId) return;
   const admob = getAdMobPlugin();
   if (!admob) return;
   try {
     await admob.showBanner({
-      adId: AD_CONFIG.bannerId,
+      adId,
       adSize: BannerAdSize.ADAPTIVE_BANNER,
       position: BannerAdPosition.BOTTOM_CENTER,
       margin: 0,
@@ -225,7 +245,7 @@ export async function initAds() {
 }
 
 export function isAdsSupported() {
-  return isNative() && Boolean(AD_CONFIG.rewardedId);
+  return isNative() && Boolean(getAdId("rewarded"));
 }
 
 export function isRewardedReady() {

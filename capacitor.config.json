@@ -13,6 +13,11 @@
     "captureInput": false,
     "webContentsDebuggingEnabled": false
   },
+  "ios": {
+    "backgroundColor": "#FEF9EA",
+    "contentInset": "automatic",
+    "scrollEnabled": false
+  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "css",
