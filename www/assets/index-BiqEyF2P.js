@@ -446,7 +446,7 @@ var _ = class extends o {
   v = a(`SystemBars`, { web: () => new _() }),
   y = {
     "app.tagline": `Tap the birds. Clear the sky. Phurr!`,
-    "app.descriptor": `Tap Away Bird Puzzle`,
+    "app.descriptor": `Tap Away Brain Puzzle Game`,
     "common.play": `Play`,
     "common.next": `Next`,
     "common.retry": `Retry`,
@@ -4521,8 +4521,8 @@ var rn = class {
   },
   pn = sn.calls,
   Y = {
-    name: `Bird Escape`,
-    storeTitle: `Bird Escape: Tap Away Puzzle`,
+    name: `Bird Escape Puzzle`,
+    storeTitle: `Bird Escape: Brain Puzzle Game`,
     studio: `Cynora`,
     privacyUrl: `https://cynorra.github.io/bird-bulmaca/privacy`,
     privacyUrlBn: ``,
@@ -4676,7 +4676,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.4.0`;
+var Tn = `0.4.1`;
 function En() {
   return Tn;
 }

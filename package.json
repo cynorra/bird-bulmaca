@@ -1,8 +1,8 @@
 {
   "name": "bird-bulmaca",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
-  "description": "Bird Escape: Tap Away Puzzle - Capacitor Android puzzle game by Cynora",
+  "description": "Bird Escape: Brain Puzzle Game - Capacitor Android puzzle game by Cynora",
   "scripts": {
     "configure:android": "node scripts/configure-android.mjs",
     "cap:add:android": "npx cap add android && node scripts/configure-android.mjs",

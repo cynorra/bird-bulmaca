@@ -1,4 +1,4 @@
-# Bird Escape: Tap Away Puzzle
+# Bird Escape: Brain Puzzle Game
 
 Capacitor 8 tabanlı Android bulmaca oyunu projesi (`com.cynora.birdspuzzle` · **Cynora**). Yerel makineyi yormamak için Android projesi oluşturma ve APK/AAB derlemeleri **GitHub Actions** üzerinde çalıştırılır.
 
