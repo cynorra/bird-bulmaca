@@ -98,11 +98,11 @@ if (fs.existsSync(pbxprojPath)) {
   console.log("Updated project.pbxproj for", appId);
 }
 
-// 3. Copy app icon into AppIcon.appiconset if available
-const iconSrc = path.join(root, "android_resources", "mipmap-xxxhdpi", "ic_launcher.png");
+// 3. Copy 1024x1024 opaque app icon into AppIcon.appiconset
+const iconSrc = path.join(root, "ios_resources", "AppIcon-1024.png");
 const appIconDir = path.join(appDir, "Assets.xcassets", "AppIcon.appiconset");
 if (fs.existsSync(iconSrc) && fs.existsSync(appIconDir)) {
   const dstIcon = path.join(appIconDir, "AppIcon-512@2x.png");
   fs.copyFileSync(iconSrc, dstIcon);
-  console.log("Copied AppIcon-512@2x.png");
+  console.log("Copied 1024x1024 AppIcon-512@2x.png");
 }
