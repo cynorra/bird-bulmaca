@@ -8,8 +8,8 @@ export const AD_CONFIG = {
   iosInterstitialId: "ca-app-pub-3940256099942544/4411468910",
   iosRewardedId: "ca-app-pub-3940256099942544/1712485313",
   isTesting: true,
-  interstitialMinLevels: 4,
-  interstitialEveryLevels: 3,
-  interstitialCooldownMs: 120000,
+  interstitialMinLevels: 2,
+  interstitialEveryLevels: 2,
+  interstitialCooldownMs: 60000,
   maxRevivesPerLevel: 2
 };

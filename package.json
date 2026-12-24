@@ -1,6 +1,6 @@
 {
   "name": "bird-bulmaca",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Bird Escape: Brain Puzzle Game - Capacitor Android & iOS puzzle game by Cynora",
   "scripts": {

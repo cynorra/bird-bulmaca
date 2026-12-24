@@ -841,6 +841,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.q_win5": `Win 5 levels`,
     "quests.claim": `Claim`,
     "quests.claimed": `Claimed`,
+    "ad.double_coins": `Watch ad (2x Coins: +{n})`,
   },
   b = {
     "app.tagline": `ট্যাপ করো, পাখি ওড়াও, ফুর্র্!`,
@@ -1221,6 +1222,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.q_win5": `৫টি লেভেল জিতুন`,
     "quests.claim": `সংগ্রহ করুন`,
     "quests.claimed": `সংগৃহীত`,
+    "ad.double_coins": `বিজ্ঞাপন দেখুন (২গুণ কয়েন: +{n})`,
   },
   x = {
     "app.tagline": `टैप करो, चिड़िया उड़ाओ, फुर्र!`,
@@ -1601,6 +1603,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
     "quests.q_win5": `5 लेवल जीतें`,
     "quests.claim": `लें`,
     "quests.claimed": `लिया गया`,
+    "ad.double_coins": `विज्ञापन देखें (2x सिक्के: +{n})`,
   },
   __tr = {
     "app.tagline": `Kuşlara dokun. Gökyüzünü aç. Fırr!`,
@@ -1981,6 +1984,7 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "quests.q_win5": `5 bölüm kazan`,
     "quests.claim": `Al`,
     "quests.claimed": `Alındı`,
+    "ad.double_coins": `Reklam izle (2x Coin: +{n})`,
   },
   ee = [
     `en`,
@@ -5147,7 +5151,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `1.0.1`;
+var Tn = `1.0.2`;
 function En() {
   return Tn;
 }
@@ -7383,6 +7387,53 @@ function kr(e) {
         w ? U(`p`, { class: `md-typescale-body-medium` }, w) : null,
         s,
         S,
+        (() => {
+          if (c <= 0 || !__isAdsSupported()) return null;
+          let __doubled = !1,
+            __dblBusy = !1,
+            __dblBtn = U(
+              `button`,
+              {
+                class: `m-btn m-btn--s m-btn--tonal btn-secondary m-state`,
+                attrs: { type: `button`, "data-testid": `flight-win-double-coins` },
+                on: {
+                  click: async () => {
+                    if (__doubled || __dblBusy) return;
+                    __dblBusy = !0;
+                    __dblBtn.disabled = !0;
+                    let __res = await __showRewardedAd({
+                      onPause: () => z.suspend(),
+                      onResume: () => z.resume(),
+                    });
+                    if (__res.status === `rewarded`) {
+                      __doubled = !0;
+                      Xn(H.save, c);
+                      H.persist();
+                      _n(`wallet`);
+                      let __bEl = S?.querySelector(`b`);
+                      if (__bEl) __bEl.textContent = `+${D(c * 2)}`;
+                      __dblBtn.remove();
+                      z.coin();
+                      V.success();
+                      yt(E(`daily_login.toast_coins`, { n: c }), `good`, 2400, `bottom`);
+                    } else {
+                      __dblBusy = !1;
+                      __dblBtn.disabled = !1;
+                      yt(
+                        E(__res.status === `cancelled` ? `ad.reward_cancelled` : `ad.not_ready`),
+                        `info`,
+                        2200,
+                        `bottom`,
+                      );
+                    }
+                  },
+                },
+              },
+              K(`coin`, `ic-coin`),
+              E(`ad.double_coins`, { n: D(c) }),
+            );
+          return __dblBtn;
+        })(),
         (() => {
           let __st = __calcStats(H.save),
             __msg = E(`social.share_msg`, {
