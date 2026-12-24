@@ -567,6 +567,7 @@ Recording by {recordist}, {url}
 Changes: a short cut of the recording, filtered and made the same loudness as the other calls. The cut is shared under the same licence.`,
     "about.doyel_synth": `Song made in code: its recordings are protected because the bird is caught for the cage-bird trade.`,
     "about.privacy_policy": `Privacy policy`,
+    "about.data_note": `All game progress is stored locally on your device. Ads are served by Google AdMob. You can delete all local data anytime in Settings.`,
     "time.hm": `{h}h {m}m`,
     "time.m": `{m}m`,
     "tip.tap": `Tap an arrow with a clear path.`,
@@ -938,6 +939,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
 যা বদলানো হয়েছে: রেকর্ডিংয়ের ছোট একটা অংশ কেটে নেওয়া, ফিল্টার করা আর অন্য ডাকগুলোর সমান জোরে আনা। কাটা অংশটাও একই লাইসেন্সে দেওয়া।`,
     "about.doyel_synth": `গানটা কোডে বানানো: খাঁচার পাখি হিসেবে ধরা হয় বলে এর রেকর্ডিং সুরক্ষিত রাখা হয়।`,
     "about.privacy_policy": `প্রাইভেসি পলিসি`,
+    "about.data_note": `সব খেলার তথ্য আপনার ডিভাইসে সংরক্ষিত থাকে। বিজ্ঞাপনের জন্য Google AdMob ব্যবহৃত হয়। সেটিংস থেকে যেকোনো সময় ডেটা মুছে ফেলতে পারেন।`,
     "time.hm": `{h} ঘণ্টা {m} মিনিট`,
     "time.m": `{m} মিনিট`,
     "tip.tap": `যে তীরের সামনে রাস্তা ফাঁকা, সেটায় ট্যাপ করো।`,
@@ -1309,6 +1311,7 @@ Changes: a short cut of the recording, filtered and made the same loudness as th
 बदलाव: रिकॉर्डिंग का छोटा हिस्सा काटा गया, फ़िल्टर किया गया और बाकी आवाज़ों जितना तेज़ किया गया। कटा हिस्सा भी उसी लाइसेंस में है।`,
     "about.doyel_synth": `गाना कोड से बना है: पिंजरे के लिए पकड़े जाने की वजह से इसकी रिकॉर्डिंग सुरक्षित रखी जाती है।`,
     "about.privacy_policy": `प्राइवेसी पॉलिसी`,
+    "about.data_note": `सारा गेम डेटा केवल आपके डिवाइस पर सहेजा जाता है। विज्ञापनों के लिए Google AdMob का उपयोग होता है। आप सेटिंग्स से कभी भी सारा डेटा हटा सकते हैं।`,
     "time.hm": `{h} घंटे {m} मिनट`,
     "time.m": `{m} मिनट`,
     "tip.tap": `जिस तीर के आगे रास्ता खाली हो, उस पर टैप करो।`,
@@ -1687,7 +1690,8 @@ Kayıt: {recordist}, {url}
 
 Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer seslerle aynı seviyeye getirildi. Kesit aynı lisansla paylaşılır.`,
     "about.doyel_synth": `Kodla üretilen ötüş: kuş kafes ticareti için yakalandığından kayıtları koruma altındadır.`,
-    "about.privacy_policy": `Gizlilik politikası`,
+    "about.privacy_policy": `Gizlilik ve KVKK politikası`,
+    "about.data_note": `Oyun verileriniz yalnızca cihazınızda saklanır (sunucuda hesap tutulmaz). Reklamlar Google AdMob ile sunulur. Tüm verileri Ayarlar’dan silebilirsiniz.`,
     "time.hm": `{h} sa {m} dk`,
     "time.m": `{m} dk`,
     "tip.tap": `Önü açık bir oka dokun.`,
@@ -4708,14 +4712,20 @@ var rn = class {
     name: `Bird Escape Puzzle`,
     storeTitle: `Bird Escape: Brain Puzzle Game`,
     studio: `Cynora`,
-    privacyUrl: `https://cynorra.github.io/bird-bulmaca/privacy`,
+    privacyUrl: `https://cynorra.github.io/bird-bulmaca/privacy/`,
+    privacyUrlTr: `https://cynorra.github.io/bird-bulmaca/privacy/#tr`,
     privacyUrlBn: ``,
     privacyUrlHi: ``,
   };
 function mn(e) {
   return Y.privacyUrl
-    ? (e === `bn` ? Y.privacyUrlBn : e === `hi` ? Y.privacyUrlHi : ``) ||
-        Y.privacyUrl
+    ? (e === `tr`
+        ? Y.privacyUrlTr
+        : e === `bn`
+          ? Y.privacyUrlBn
+          : e === `hi`
+            ? Y.privacyUrlHi
+            : ``) || Y.privacyUrl
     : ``;
 }
 var hn = new Map();
@@ -4996,7 +5006,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.6.1`;
+var Tn = `0.6.2`;
 function En() {
   return Tn;
 }
@@ -5436,6 +5446,11 @@ function Rn() {
               `p`,
               { class: `muted md-typescale-body-medium` },
               E(`about.body`),
+            ),
+            U(
+              `p`,
+              { class: `muted md-typescale-body-small` },
+              E(`about.data_note`),
             ),
             Y.privacyUrl
               ? U(
