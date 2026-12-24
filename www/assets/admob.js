@@ -39,6 +39,8 @@ let interstitialReady = false;
 let interstitialLoading = false;
 let rewardedReady = false;
 let rewardedLoading = false;
+let rewardAdInFlight = false;
+let interstitialInFlight = false;
 let levelsCompletedSinceAd = 0;
 let lastInterstitialAt = 0;
 let listenersBound = false;
@@ -240,13 +242,22 @@ export function getMaxRevivesPerLevel() {
  */
 export async function showRewardedAd(hooks = {}) {
   if (!isNative()) return { status: "unavailable" };
+  if (rewardAdInFlight) return { status: "busy" };
+  rewardAdInFlight = true;
+
   await initAds();
   const admob = getAdMobPlugin();
-  if (!admob) return { status: "unavailable" };
+  if (!admob) {
+    rewardAdInFlight = false;
+    return { status: "unavailable" };
+  }
 
   if (!rewardedReady) {
     const ok = await prepareRewarded();
-    if (!ok) return { status: "unavailable" };
+    if (!ok) {
+      rewardAdInFlight = false;
+      return { status: "unavailable" };
+    }
   }
 
   let rewarded = false;
@@ -255,14 +266,17 @@ export async function showRewardedAd(hooks = {}) {
   let dismissSub = null;
   let failSub = null;
   let timer = null;
+  let dismissDelay = null;
 
   const cleanup = async () => {
     if (timer) clearTimeout(timer);
+    if (dismissDelay) clearTimeout(dismissDelay);
     try { await rewardSub?.remove?.(); } catch {}
     try { await dismissSub?.remove?.(); } catch {}
     try { await failSub?.remove?.(); } catch {}
     try { hooks.onResume?.(); } catch {}
     rewardedReady = false;
+    rewardAdInFlight = false;
     setTimeout(() => { prepareRewarded().catch(() => {}); }, 600);
   };
 
@@ -279,7 +293,10 @@ export async function showRewardedAd(hooks = {}) {
         rewarded = true;
       });
       dismissSub = await admob.addListener(RewardEvents.Dismissed, () => {
-        finish(rewarded ? "rewarded" : "cancelled");
+        if (dismissDelay) clearTimeout(dismissDelay);
+        dismissDelay = setTimeout(() => {
+          finish(rewarded ? "rewarded" : "cancelled");
+        }, 150);
       });
       failSub = await admob.addListener(RewardEvents.FailedToShow, () => {
         finish("error");
@@ -292,7 +309,6 @@ export async function showRewardedAd(hooks = {}) {
       if (result && typeof result.amount === "number" && result.amount > 0) {
         rewarded = true;
       }
-      // On Android some versions resolve after dismissal without guaranteeing event order
       setTimeout(() => {
         if (!settled) finish(rewarded ? "rewarded" : "cancelled");
       }, 1500);
@@ -307,7 +323,7 @@ export async function showRewardedAd(hooks = {}) {
  * Call after a level/board is completed to decide whether to show an interstitial ad.
  */
 export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
-  if (!isNative()) return false;
+  if (!isNative() || interstitialInFlight) return false;
   levelsCompletedSinceAd += 1;
 
   if (totalWins < (AD_CONFIG.interstitialMinLevels ?? 3)) return false;
@@ -324,6 +340,7 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
     return false;
   }
 
+  interstitialInFlight = true;
   let settled = false;
   let dismissSub = null;
   let failSub = null;
@@ -335,6 +352,7 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
     try { await failSub?.remove?.(); } catch {}
     try { hooks.onResume?.(); } catch {}
     interstitialReady = false;
+    interstitialInFlight = false;
     setTimeout(() => { prepareInterstitial().catch(() => {}); }, 800);
   };
 

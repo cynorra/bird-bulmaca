@@ -8,6 +8,8 @@ export const DAILY_REWARDS = [
   { day: 7, coins: 100, hints: 2 },
 ];
 
+let claiming = false;
+
 function getYesterdayISO(todayISO) {
   const [y, m, d] = todayISO.split("-").map(Number);
   const dt = new Date(y, m - 1, d - 1);
@@ -22,7 +24,8 @@ export function getLoginStreakStatus(save, todayISO) {
   const last = st.lastClaimDate || "";
   const streak = Math.max(0, Math.min(7, Number(st.streak) || 0));
 
-  if (last === todayISO) {
+  // Prevent claiming twice on the same day or after rolling the clock back
+  if (last && last >= todayISO) {
     return {
       canClaim: false,
       claimedToday: true,
@@ -47,27 +50,34 @@ export function getLoginStreakStatus(save, todayISO) {
 }
 
 export function claimDailyLoginReward(save, todayISO, addCoinsFn, persistFn, emitWalletFn) {
-  const status = getLoginStreakStatus(save, todayISO);
-  if (!status.canClaim) return null;
+  if (claiming) return null;
+  claiming = true;
+  try {
+    const status = getLoginStreakStatus(save, todayISO);
+    if (!status.canClaim) return null;
 
-  const reward = DAILY_REWARDS[status.currentDay - 1];
-  if (!reward) return null;
+    const reward = DAILY_REWARDS[status.currentDay - 1];
+    if (!reward) return null;
 
-  if (reward.coins > 0 && typeof addCoinsFn === "function") {
-    addCoinsFn(reward.coins);
+    const prevTotal = save?.loginStreak?.totalClaims || 0;
+    // Mark claimed BEFORE mutating wallet to guarantee idempotency
+    save.loginStreak = {
+      streak: status.currentDay,
+      lastClaimDate: todayISO,
+      totalClaims: prevTotal + 1,
+    };
+
+    if (reward.coins > 0 && typeof addCoinsFn === "function") {
+      addCoinsFn(reward.coins);
+    }
+    if (reward.hints > 0 && save?.wallet) {
+      save.wallet.hints = Math.min(100000, (save.wallet.hints || 0) + reward.hints);
+    }
+
+    persistFn?.();
+    emitWalletFn?.("wallet");
+    return reward;
+  } finally {
+    claiming = false;
   }
-  if (reward.hints > 0 && save?.wallet) {
-    save.wallet.hints = Math.min(100000, (save.wallet.hints || 0) + reward.hints);
-  }
-
-  const prevTotal = save?.loginStreak?.totalClaims || 0;
-  save.loginStreak = {
-    streak: status.currentDay,
-    lastClaimDate: todayISO,
-    totalClaims: prevTotal + 1,
-  };
-
-  persistFn?.();
-  emitWalletFn?.("wallet");
-  return reward;
 }

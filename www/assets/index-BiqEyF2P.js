@@ -4676,7 +4676,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.4.1`;
+var Tn = `0.4.2`;
 function En() {
   return Tn;
 }
@@ -6401,42 +6401,51 @@ function kr(e) {
       );
     ((g = i),
       n.addEventListener(`click`, () => {
-        i.closed ||
-          H.save.wallet.coins < e ||
-          (wn(-e), (H.save.stats.hintsUsed += 1), z.coin(), i.close(), ge());
+        if (i.closed || n.disabled || H.save.wallet.coins < e) return;
+        n.disabled = !0;
+        (wn(-e), (H.save.stats.hintsUsed += 1), z.coin(), i.close(), ge());
       })),
       __hintAdBtn &&
         __hintAdBtn.addEventListener(`click`, async () => {
           if (i.closed || __hintAdBtn.disabled) return;
           __hintAdBtn.disabled = !0;
-          let __origText = __hintAdBtn.textContent;
           __hintAdBtn.textContent = E(`ad.loading`);
           let __res = await __showRewardedAd({
             onPause: () => z.suspend(),
             onResume: () => z.resume(),
           });
-          if (i.closed || _) return;
           if (__res.status === `rewarded`) {
-            (z.coin(),
-              V.success(),
-              yt(E(`ad.reward_hint_ok`), `good`, 2200, `bottom`),
-              i.close(),
-              ge());
-          } else {
-            (__hintAdBtn.disabled = !1,
-              (__hintAdBtn.textContent = ``),
-              __hintAdBtn.append(K(`video`), E(`hint.watch_ad`)),
-              yt(
-                E(
-                  __res.status === `cancelled`
-                    ? `ad.reward_cancelled`
-                    : `ad.not_ready`,
-                ),
-                `info`,
-                2200,
-                `bottom`,
-              ));
+            z.coin();
+            V.success();
+            if (i.closed || _) {
+              H.save.wallet.hints = Math.min(
+                1e5,
+                (H.save.wallet.hints || 0) + 1,
+              );
+              H.persist();
+              M();
+              yt(E(`ad.reward_hint_ok`), `good`, 2200, `bottom`);
+            } else {
+              yt(E(`ad.reward_hint_ok`), `good`, 2200, `bottom`);
+              i.close();
+              ge();
+            }
+            return;
           }
+          if (i.closed || _) return;
+          (__hintAdBtn.disabled = !1,
+            (__hintAdBtn.textContent = ``),
+            __hintAdBtn.append(K(`video`), E(`hint.watch_ad`)),
+            yt(
+              E(
+                __res.status === `cancelled`
+                  ? `ad.reward_cancelled`
+                  : `ad.not_ready`,
+              ),
+              `info`,
+              2200,
+              `bottom`,
+            ));
         });
   }
   function ve() {
@@ -6646,8 +6655,11 @@ function kr(e) {
           : s.append(` `, E(`sky.reward`)));
     }
     (H.persist(), _n(`wallet`), M());
-    let d = (e) => {
-        _ || e();
+    let __winNav = !1,
+      d = (e) => {
+        if (_ || __winNav) return;
+        __winNav = !0;
+        e();
       },
       f = (n !== null && n + 1 < br.length) || (i !== null && i < 120) || o,
       h = () => {
@@ -6881,19 +6893,21 @@ function kr(e) {
       ),
       { dismissible: !1, label: E(`lose.title`), testId: `flight-lose` },
     );
+    let __reviveGranted = !1;
     ((g = __dlg),
       __adBtn &&
         __adBtn.addEventListener(`click`, async () => {
-          if (__dlg.closed || __adBtn.disabled) return;
+          if (__dlg.closed || __adBtn.disabled || __reviveGranted) return;
           __adBtn.disabled = !0;
           __adBtn.textContent = E(`ad.loading`);
           let __res = await __showRewardedAd({
             onPause: () => z.suspend(),
             onResume: () => z.resume(),
           });
-          if (__dlg.closed || _) return;
+          if (__dlg.closed || _ || __reviveGranted) return;
           if (__res.status === `rewarded`) {
-            ((__revives += 1),
+            ((__reviveGranted = !0),
+              (__revives += 1),
               Wt(m, 1),
               be(),
               __dlg.close(),
@@ -7262,6 +7276,7 @@ function Ar() {
                   __dot,
                 );
               function __openLoginDlg() {
+                if (__activeLoginDlg && !__activeLoginDlg.closed) return;
                 let __cur = __getLoginStatus(e, a),
                   __cards = __cur.rewards.map((r) => {
                     let __isDone = __cur.claimedToday
@@ -7333,8 +7348,10 @@ function Ar() {
                       testId: `dialog-daily-login`,
                     },
                   );
+                __activeLoginDlg = __dlg;
                 __claimBtn.addEventListener(`click`, () => {
-                  if (__dlg.closed || !__cur.canClaim) return;
+                  if (__dlg.closed || __claimBtn.disabled || !__cur.canClaim) return;
+                  __claimBtn.disabled = !0;
                   let __rw = __claimLoginReward(
                     e,
                     a,
@@ -7365,9 +7382,9 @@ function Ar() {
               }
               return (
                 __st.canClaim &&
-                  setTimeout(() => {
+                  (__loginTimer = setTimeout(() => {
                     p || ht() || __openLoginDlg();
-                  }, 550),
+                  }, 550)),
                 __btn
               );
             })(),
@@ -7406,7 +7423,9 @@ function Ar() {
       ),
     ),
     f = null,
-    p = !1;
+    p = !1,
+    __loginTimer = null,
+    __activeLoginDlg = null;
   return {
     el: d,
     mounted() {
@@ -7431,7 +7450,7 @@ function Ar() {
         });
     },
     destroy() {
-      ((p = !0), f?.dispose());
+      ((p = !0), clearTimeout(__loginTimer), f?.dispose());
     },
   };
 }

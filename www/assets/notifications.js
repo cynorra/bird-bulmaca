@@ -104,6 +104,7 @@ const MESSAGES = {
 };
 
 let plugin = null;
+let syncQueue = Promise.resolve();
 
 function getCapacitor() {
   return typeof globalThis !== "undefined" ? globalThis.Capacitor : null;
@@ -145,7 +146,14 @@ export async function cancelDailyNotifications() {
   }
 }
 
-export async function syncDailyNotifications(enabled, lang = "en", askPermission = false) {
+export function syncDailyNotifications(enabled, lang = "en", askPermission = false) {
+  syncQueue = syncQueue
+    .then(() => _syncDailyNotificationsImpl(enabled, lang, askPermission))
+    .catch(() => false);
+  return syncQueue;
+}
+
+async function _syncDailyNotificationsImpl(enabled, lang = "en", askPermission = false) {
   if (!isNative()) return false;
   const ln = getPlugin();
   if (!ln) return false;
