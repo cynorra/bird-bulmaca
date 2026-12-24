@@ -1,0 +1,9 @@
+{
+  "minSdkVersion": 24,
+  "compileSdkVersion": 36,
+  "targetSdkVersion": 36,
+  "screenOrientation": "portrait",
+  "admobAppId": "",
+  "studio": "PicoDevs",
+  "privacyUrl": "https://picodevs.com/pakhi-phurr/privacy"
+}

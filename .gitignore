@@ -1,0 +1,26 @@
+# Dependencies & build outputs
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/captures/
+android/app/src/main/assets/public/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+
+# Original extracted/decompiled artifacts (kept locally only)
+extracted/
+Pakhi Phurr.apk
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.log
