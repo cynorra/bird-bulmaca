@@ -1945,7 +1945,27 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     "delete.confirm": `Evet, Tüm Verileri Sil`,
     "delete.done": `Tüm yerel veriler silindi.`,
   },
-  ee = [`en`, `tr`, `es`, `pt`, `de`, `fr`, `it`, `ru`, `hi`, `bn`],
+  ee = [
+    `en`,
+    `tr`,
+    `es`,
+    `pt`,
+    `de`,
+    `fr`,
+    `it`,
+    `ru`,
+    `ja`,
+    `ko`,
+    `zh-CN`,
+    `zh-TW`,
+    `ar`,
+    `id`,
+    `vi`,
+    `th`,
+    `pl`,
+    `hi`,
+    `bn`,
+  ],
   S = {
     en: `English`,
     tr: `Türkçe`,
@@ -1955,6 +1975,15 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     fr: `Français`,
     it: `Italiano`,
     ru: `Русский`,
+    ja: `日本語`,
+    ko: `한국어`,
+    "zh-CN": `简体中文`,
+    "zh-TW": `繁體中文`,
+    ar: `العربية`,
+    id: `Bahasa Indonesia`,
+    vi: `Tiếng Việt`,
+    th: `ภาษาไทย`,
+    pl: `Polski`,
     hi: `हिन्दी`,
     bn: `বাংলা`,
   },
@@ -1967,6 +1996,15 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     fr: __XL.fr,
     it: __XL.it,
     ru: __XL.ru,
+    ja: __XL.ja,
+    ko: __XL.ko,
+    "zh-CN": __XL[`zh-CN`],
+    "zh-TW": __XL[`zh-TW`],
+    ar: __XL.ar,
+    id: __XL.id,
+    vi: __XL.vi,
+    th: __XL.th,
+    pl: __XL.pl,
     hi: x,
     bn: b,
   },
@@ -1979,6 +2017,15 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
     fr: `fr-FR`,
     it: `it-IT`,
     ru: `ru-RU`,
+    ja: `ja-JP`,
+    ko: `ko-KR`,
+    "zh-CN": `zh-CN`,
+    "zh-TW": `zh-TW`,
+    ar: `ar-SA`,
+    id: `id-ID`,
+    vi: `vi-VN`,
+    th: `th-TH`,
+    pl: `pl-PL`,
     hi: `hi-IN`,
     bn: `bn-BD`,
   },
@@ -1987,8 +2034,13 @@ Değişiklikler: kaydın kısa bir kesiti alındı, filtrelendi ve diğer sesler
   ne = null;
 function re(e) {
   for (let t of e ?? []) {
-    let e = t.toLowerCase().split(/[-_]/)[0];
-    if (ie(e)) return e;
+    let n = t.toLowerCase().replace(/_/g, `-`);
+    if (n.startsWith(`zh`)) {
+      if (n.includes(`hant`) || n.includes(`tw`) || n.includes(`hk`) || n.includes(`mo`)) return `zh-TW`;
+      return `zh-CN`;
+    }
+    let r = n.split(`-`)[0];
+    if (ie(r)) return r;
   }
   return `en`;
 }
@@ -1997,6 +2049,10 @@ function ie(e) {
 }
 function ae(e) {
   ((w = e), (T = null), (ne = null));
+  if (typeof document < `u` && document.documentElement) {
+    document.documentElement.dir = e === `ar` ? `rtl` : `ltr`;
+    document.documentElement.lang = te[e] || e;
+  }
 }
 function oe() {
   return w;
@@ -5037,7 +5093,7 @@ function wn(e) {
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `0.7.0`;
+var Tn = `0.8.0`;
 function En() {
   return Tn;
 }
