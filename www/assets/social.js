@@ -1,4 +1,7 @@
-const STORE_URL = "https://play.google.com/store/apps/details?id=com.cynora.birdspuzzle";
+// iOS has no App Store id yet and must not point people to another store, so it shares no link.
+const STORE_URL = globalThis.Capacitor?.getPlatform?.() === "ios"
+  ? ""
+  : "https://play.google.com/store/apps/details?id=com.cynora.birdspuzzle";
 const REFERRAL_REWARD_COINS = 50;
 const REFERRAL_REWARD_HINTS = 1;
 const SHARE_BONUS_COINS = 25;
@@ -160,14 +163,14 @@ export async function shareContent({ title, text, channel = "native" }) {
   if (shareInFlight) return false;
   shareInFlight = true;
   try {
-    const fullText = `${text}\n${STORE_URL}`;
+    const fullText = STORE_URL ? `${text}\n${STORE_URL}` : text;
     if (channel === "whatsapp") {
       const url = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       return true;
     }
     if (channel === "x") {
-      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(STORE_URL)}`;
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}${STORE_URL ? `&url=${encodeURIComponent(STORE_URL)}` : ""}`;
       window.open(url, "_blank", "noopener,noreferrer");
       return true;
     }
@@ -177,13 +180,13 @@ export async function shareContent({ title, text, channel = "native" }) {
       await sp.share({
         title,
         text,
-        url: STORE_URL,
+        url: STORE_URL || undefined,
         dialogTitle: title,
       });
       return true;
     }
     if (navigator?.share) {
-      await navigator.share({ title, text, url: STORE_URL });
+      await navigator.share({ title, text, url: STORE_URL || undefined });
       return true;
     }
     return await copyText(fullText);
