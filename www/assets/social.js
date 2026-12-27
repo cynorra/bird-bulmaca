@@ -7,17 +7,6 @@ const REFERRAL_REWARD_HINTS = 1;
 const SHARE_BONUS_COINS = 25;
 const MAX_SHARE_BONUSES = 5;
 
-const SAMPLE_PLAYERS = [
-  { name: "Eren_54", score: 18400, stars: 150, level: 55 },
-  { name: "SkyMaster", score: 14200, stars: 118, level: 42 },
-  { name: "KuşAvcısı", score: 10900, stars: 92, level: 34 },
-  { name: "FeatherPro", score: 8300, stars: 71, level: 26 },
-  { name: "Aylin_TR", score: 5600, stars: 48, level: 18 },
-  { name: "DoyelKing", score: 3400, stars: 29, level: 11 },
-  { name: "MertPuzzle", score: 1850, stars: 16, level: 7 },
-  { name: "FlappyZen", score: 900, stars: 8, level: 4 },
-];
-
 let sharePlugin = null;
 let shareInFlight = false;
 let redeemInFlight = false;
@@ -73,20 +62,6 @@ export function calculatePlayerStats(save) {
   const dailyBest = Number(save?.birds?.daily?.best || 0);
   const score = totalStars * 100 + wins * 50 + skyCleared * 40 + dailyBest * 60;
   return { score, totalStars, wins, unlocked };
-}
-
-export function buildLeaderboardEntries(save, youLabel = "You") {
-  const me = calculatePlayerStats(save);
-  const rows = SAMPLE_PLAYERS.map((p) => ({ ...p, isMe: false }));
-  rows.push({
-    name: youLabel,
-    score: me.score,
-    stars: me.totalStars,
-    level: me.unlocked,
-    isMe: true,
-  });
-  rows.sort((a, b) => b.score - a.score || b.stars - a.stars);
-  return rows.map((r, idx) => ({ ...r, rank: idx + 1 }));
 }
 
 export function redeemReferralCode(save, rawCode, addCoinsFn, persistFn, emitWalletFn) {

@@ -19,7 +19,7 @@
   - Unique bird mechanics: Egrets, Myna flocks, Stubborn Crows, Sleepy Owls, Kingfishers, Parrots, Koels & more
   - Daily Puzzles, Daily Login Rewards & Daily Quests
   - Endless Sky / Zen mode with zero heart penalties
-  - Leaderboard, Social Score Sharing & Invite Friends rewards
+  - Score sharing & Invite Friends rewards
   - Offline play, 19 languages, night/paper themes & accessibility options
 
 ## 2. Türkçe (`tr-TR`)
