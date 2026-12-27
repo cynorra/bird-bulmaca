@@ -103,7 +103,7 @@ const privacyManifestXml = `<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">
 <dict>
 \t<key>NSPrivacyTracking</key>
-\t<true/>
+\t<false/>
 \t<key>NSPrivacyTrackingDomains</key>
 \t<array/>
 \t<key>NSPrivacyCollectedDataTypes</key>
