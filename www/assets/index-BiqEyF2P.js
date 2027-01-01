@@ -11,6 +11,7 @@ import {
   syncDailyNotifications as __syncNotifs,
   cancelDailyNotifications as __cancelNotifs,
 } from "./notifications.js";
+import { getAdIntroText as __adIntroText } from "./ad-intro.js";
 import { maybeRequestReview as __maybeReview } from "./review.js";
 import {
   getLoginStreakStatus as __getLoginStatus,
@@ -5151,12 +5152,56 @@ function Sn(e, t, n, r) {
 function Cn(e, t) {
   return U(`span`, { class: `row-ic c${t}` }, K(e));
 }
+function __breakAdHooks() {
+  const coins = 15;
+  const text = __adIntroText(w);
+  return {
+    onPause: () => z.suspend(),
+    onResume: () => z.resume(),
+    confirm: () =>
+      new Promise((resolve) => {
+        let accepted = !1;
+        const button = (cls, testId, label, ok) =>
+          U(
+            `button`,
+            {
+              class: `m-btn m-btn--m ${cls} m-btn--wide m-state`,
+              attrs: { type: `button`, "data-testid": testId },
+              on: {
+                click: () => {
+                  ((accepted = ok), dlg.close());
+                },
+              },
+            },
+            ok ? K(`video`) : null,
+            label,
+          );
+        const dlg = mt(
+          U(
+            `div`,
+            { class: `dlg-body` },
+            U(`div`, { class: `dlg-hero` }, K(`coin`, `ic-coin`)),
+            U(`h2`, { class: `md-typescale-headline-small-emphasized` }, text.title),
+            U(`p`, { class: `md-typescale-body-medium` }, se(text.body, { n: coins })),
+            button(`m-btn--filled btn-primary`, `break-ad-watch`, text.watch, !0),
+            button(`m-btn--text btn-ghost`, `break-ad-skip`, text.skip, !1),
+          ),
+          { label: text.title, testId: `dialog-break-ad`, onClose: () => resolve(accepted) },
+        );
+      }),
+    onReward: () => {
+      wn(coins);
+      z.coin();
+      yt(E(`daily_login.toast_coins`, { n: coins }), `good`, 2400, `bottom`);
+    },
+  };
+}
 function wn(e) {
   ((H.save.wallet.coins = Math.min(_e, Math.max(0, H.save.wallet.coins + e))),
     H.persist(),
     _n(`wallet`));
 }
-var Tn = `1.1.3`;
+var Tn = `1.1.4`;
 function En() {
   return Tn;
 }
@@ -7259,10 +7304,7 @@ function kr(e) {
               on: {
               click: () =>
                 d(() => {
-                  __maybeShowInterstitial(H.save.stats.wins, {
-                    onPause: () => z.suspend(),
-                    onResume: () => z.resume(),
-                  }).finally(() => {
+                  __maybeShowInterstitial(H.save.stats.wins, __breakAdHooks()).finally(() => {
                     _ || h();
                   });
                 }),
@@ -7295,10 +7337,7 @@ function kr(e) {
           on: {
             click: () =>
               d(() => {
-                __maybeShowInterstitial(H.save.stats.wins, {
-                  onPause: () => z.suspend(),
-                  onResume: () => z.resume(),
-                }).finally(() => {
+                __maybeShowInterstitial(H.save.stats.wins, __breakAdHooks()).finally(() => {
                   _ || Ee();
                 });
               }),

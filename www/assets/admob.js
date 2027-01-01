@@ -440,19 +440,37 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
 
   await initAds();
   const admob = getAdMobPlugin();
-  if (!admob) return false;
+  if (!admob || interstitialInFlight) return false;
 
   if (!interstitialReady) {
     prepareInterstitial().catch(() => {});
     return false;
   }
 
+  const useRewardedInt = isRewardedInterstitial() && typeof admob.showRewardInterstitialAd === "function";
+  // AdMob policy: a rewarded interstitial needs an intro screen that names the reward and lets the player skip.
+  if (useRewardedInt && typeof hooks.confirm !== "function") return false;
+
   interstitialInFlight = true;
+  if (useRewardedInt) {
+    let accepted = false;
+    try { accepted = await hooks.confirm(); } catch {}
+    if (!accepted) {
+      // Skipping counts as this break's ad, so the player is not asked again on the next level.
+      levelsCompletedSinceAd = 0;
+      lastInterstitialAt = Date.now();
+      interstitialInFlight = false;
+      return false;
+    }
+  }
+
   let settled = false;
+  let earned = false;
+  let rewardSub = null;
+  let dismissDelay = null;
   let dismissSub = null;
   let failSub = null;
   let timer = null;
-  const useRewardedInt = isRewardedInterstitial() && typeof admob.showRewardInterstitialAd === "function";
   const wasBannerShown = bannerShown;
   if (wasBannerShown) {
     await hideBanner();
@@ -460,9 +478,14 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
 
   const cleanup = async () => {
     if (timer) clearTimeout(timer);
+    if (dismissDelay) clearTimeout(dismissDelay);
+    try { await rewardSub?.remove?.(); } catch {}
     try { await dismissSub?.remove?.(); } catch {}
     try { await failSub?.remove?.(); } catch {}
     try { hooks.onResume?.(); } catch {}
+    if (earned) {
+      try { hooks.onReward?.(); } catch {}
+    }
     interstitialReady = false;
     interstitialInFlight = false;
     if (wasBannerShown) {
@@ -481,13 +504,24 @@ export async function recordLevelCompleteAndMaybeShowAd(totalWins, hooks = {}) {
 
     try {
       const ev = useRewardedInt ? RewardInterstitialEvents : InterstitialEvents;
-      dismissSub = await admob.addListener(ev.Dismissed, () => finish(true));
+      if (useRewardedInt) {
+        rewardSub = await admob.addListener(ev.Rewarded, () => {
+          earned = true;
+        });
+      }
+      // The reward event can arrive just after the dismiss event.
+      dismissSub = await admob.addListener(ev.Dismissed, () => {
+        dismissDelay = setTimeout(() => finish(true), 150);
+      });
       failSub = await admob.addListener(ev.FailedToShow, () => finish(false));
-      timer = setTimeout(() => finish(false), 30000);
+      timer = setTimeout(() => finish(false), 90000);
 
       try { hooks.onPause?.(); } catch {}
       if (useRewardedInt) {
-        await admob.showRewardInterstitialAd();
+        const result = await admob.showRewardInterstitialAd();
+        if (result && typeof result.amount === "number" && result.amount > 0) {
+          earned = true;
+        }
       } else {
         await admob.showInterstitial();
       }
