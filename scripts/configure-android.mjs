@@ -207,6 +207,17 @@ if (fs.existsSync(manifestPath)) {
     }
   }
 
+  // The notifications plugin declares SCHEDULE_EXACT_ALARM; daily reminders do not use it.
+  if (!manifest.includes("android.permission.SCHEDULE_EXACT_ALARM")) {
+    if (!manifest.includes("xmlns:tools=")) {
+      manifest = manifest.replace("<manifest", '<manifest xmlns:tools="http://schemas.android.com/tools"');
+    }
+    manifest = manifest.replace(
+      "</manifest>",
+      `    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n</manifest>`,
+    );
+  }
+
   // Ensure <application> attributes
   const appAttrs = [
     ["android:appCategory", "game"],

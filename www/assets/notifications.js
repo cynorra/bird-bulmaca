@@ -548,6 +548,9 @@ async function _syncDailyNotificationsImpl(enabled, lang = "en", askPermission =
           body: msg.body,
           channelId: CHANNEL_ID,
           schedule: { at, allowWhileIdle: true },
+          // A reminder does not need an exact alarm. Left at its default (true), the plugin
+          // opens the system "Alarms & reminders" screen on Android 12+.
+          isExactNotification: false,
         });
       }
     }

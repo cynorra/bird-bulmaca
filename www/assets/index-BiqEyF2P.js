@@ -8781,7 +8781,7 @@ async function Rr() {
       __syncNotifs(
         H.save?.settings?.notifications !== !1,
         H.save?.settings?.lang ?? `en`,
-        !0,
+        (H.save?.stats?.wins ?? 0) > 0,
       ).catch(() => {});
     } catch {}
   }
