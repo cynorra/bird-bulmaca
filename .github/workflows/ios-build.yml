@@ -93,12 +93,19 @@ jobs:
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           echo "$IOS_PROFILE_BASE64" | base64 --decode > "$HOME/Library/MobileDevice/Provisioning Profiles/app.mobileprovision"
 
-          # Ad Hoc export for the registered devices, signed manually with the imported certificate.
+          # Manual signing with the imported certificate. The profile type picks the export method:
+          # a device list means Ad Hoc (test devices), no device list means App Store.
           P="$HOME/Library/MobileDevice/Provisioning Profiles/app.mobileprovision"
           security cms -D -i "$P" > "$RUNNER_TEMP/profile.plist"
           export PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist")
           UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$RUNNER_TEMP/profile.plist")
           cp "$P" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          if /usr/libexec/PlistBuddy -c "Print :ProvisionedDevices" "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1; then
+            EXPORT_METHOD=release-testing
+          else
+            EXPORT_METHOD=app-store-connect
+          fi
+          echo "Export method: $EXPORT_METHOD"
           security list-keychains -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | tr -d '"')
 
           cd ios/App
@@ -128,7 +135,7 @@ jobs:
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
-            <key>method</key><string>release-testing</string>
+            <key>method</key><string>$EXPORT_METHOD</string>
             <key>teamID</key><string>$IOS_TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
