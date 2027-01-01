@@ -1,5 +1,7 @@
 # Google Play Store Listing (ASO) — 19 Languages
 
+> Full descriptions for all 19 languages are in `play-store-listing.csv` (source: `scripts/store-listing/generate.py`). Screenshots: `scripts/store-listing/screenshots.py`.
+
 **App Name (Default en-US, max 30 chars):**
 `Bird Escape: Brain Puzzle` (25 chars)
 
